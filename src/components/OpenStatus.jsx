@@ -1,18 +1,16 @@
 import { useEffect, useState } from 'react';
-import { restaurant } from '../data/restaurant.js';
+import { useSite } from '../lib/site.jsx';
 
 function dhakaMinutes() {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Dhaka',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(new Date());
-  const get = (type) => Number(parts.find((p) => p.type === type).value);
-  return get('hour') * 60 + get('minute');
+  const [h, m] = new Date()
+    .toLocaleTimeString('en-GB', { timeZone: 'Asia/Dhaka', hourCycle: 'h23' })
+    .split(':')
+    .map(Number);
+  return h * 60 + m;
 }
 
 export default function OpenStatus() {
+  const { restaurant } = useSite();
   const [now, setNow] = useState(dhakaMinutes);
 
   useEffect(() => {
@@ -22,9 +20,5 @@ export default function OpenStatus() {
 
   const isOpen = now >= restaurant.opens && now < restaurant.closes;
 
-  return (
-    <p className={isOpen ? 'status is-open' : 'status'}>
-      <strong>{isOpen ? 'Open now' : 'Closed now'}</strong> Banani branch, daily {restaurant.hoursLabel}
-    </p>
-  );
+  return <span className={isOpen ? 'status is-open' : 'status'}>{isOpen ? 'Open now' : 'Closed now'}</span>;
 }

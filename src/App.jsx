@@ -1,24 +1,49 @@
+import { useEffect } from 'react';
+import { usePath, Link } from './lib/router.jsx';
 import Header from './components/Header.jsx';
-import Hero from './components/Hero.jsx';
-import Highlights from './components/Highlights.jsx';
-import MenuBoard from './components/MenuBoard.jsx';
-import About from './components/About.jsx';
-import Branches from './components/Branches.jsx';
-import Visit from './components/Visit.jsx';
 import Footer from './components/Footer.jsx';
+import PageTitle from './components/PageTitle.jsx';
+import Home from './pages/Home.jsx';
+import Menu from './pages/Menu.jsx';
+import Cart from './pages/Cart.jsx';
+import Track from './pages/Track.jsx';
+import Reserve from './pages/Reserve.jsx';
+import Branches from './pages/Branches.jsx';
+import About from './pages/About.jsx';
+import Admin from './pages/admin/Admin.jsx';
+
+const pages = {
+  '/': [Home, 'Dhaka'],
+  '/menu': [Menu, 'Menu'],
+  '/cart': [Cart, 'Cart'],
+  '/track': [Track, 'Track order'],
+  '/reserve': [Reserve, 'Reserve a table'],
+  '/branches': [Branches, 'Branches'],
+  '/about': [About, 'About us'],
+  '/admin': [Admin, 'Staff panel'],
+};
+
+function NotFound() {
+  return (
+    <>
+      <PageTitle title="Page not found" />
+      <div className="wrap section"><Link to="/">Go to the home page</Link></div>
+    </>
+  );
+}
 
 export default function App() {
+  const path = usePath();
+  const [Page, title] = pages[path] ?? [NotFound, 'Page not found'];
+
+  useEffect(() => {
+    document.title = `${title} | Star Kabab & Restaurant`;
+  }, [title]);
+
   return (
     <>
       <Header />
-      <main>
-        <Hero />
-        <Highlights />
-        <MenuBoard />
-        <About />
-        <Branches />
-        <Visit />
-      </main>
+      <main><Page /></main>
       <Footer />
     </>
   );

@@ -1,13 +1,36 @@
-import { restaurant } from '../data/restaurant.js';
+import { Link } from '../lib/router.jsx';
+import { useSite } from '../lib/site.jsx';
 
 export default function Footer() {
+  const { restaurant } = useSite();
   return (
     <footer className="footer">
-      <div className="wrap">
+      <div className="wrap footer-grid">
+        <div>
+          <p className="footer-brand">{restaurant.name}</p>
+          <p lang="bn">{restaurant.nameBn}</p>
+        </div>
+        <div>
+          <h2>Banani</h2>
+          <p>{restaurant.address}</p>
+          <p><a href={`tel:${restaurant.phoneLink}`}>{restaurant.phone}</a></p>
+        </div>
+        <div>
+          <h2>Hours</h2>
+          <p>Every day<br />{restaurant.hoursLabel}</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Explore</h2>
+          <Link to="/menu">Menu</Link>
+          <Link to="/reserve">Reserve a table</Link>
+          <Link to="/branches">Branches</Link>
+          <a href={restaurant.facebookUrl} target="_blank" rel="noreferrer">Facebook</a>
+        </nav>
+      </div>
+      <div className="wrap footer-base">
         <p>© {new Date().getFullYear()} {restaurant.name}</p>
-        {restaurant.isDemo && (
-          <p>Demo design, not the official website. Information is collected from public listings.</p>
-        )}
+        {restaurant.isDemo && <p>Demo website, not the official site. Information comes from public listings.</p>}
+        <Link to="/admin">Staff login</Link>
       </div>
     </footer>
   );

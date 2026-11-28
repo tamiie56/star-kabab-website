@@ -1,0 +1,744 @@
+{
+  "restaurant": {
+    "name": "Star Kabab & Restaurant",
+    "nameBn": "স্টার কাবাব অ্যান্ড রেস্টুরেন্ট",
+    "established": 1965,
+    "origin": "Thatari Bazar, Dhaka",
+    "address": "House 15, Road 17, Block C, Banani, Dhaka 1213",
+    "phone": "01795-201347",
+    "phoneLink": "+8801795201347",
+    "opens": 390,
+    "closes": 1410,
+    "hoursLabel": "6:30 am to 11:30 pm",
+    "rating": {
+      "score": 4.3,
+      "count": 635,
+      "source": "Google rating, as listed on DhakaEats"
+    },
+    "services": [
+      "Dine-in",
+      "Takeaway",
+      "Delivery",
+      "Reservations"
+    ],
+    "meals": [
+      "Breakfast",
+      "Brunch",
+      "Lunch",
+      "Dinner"
+    ],
+    "payments": [
+      "Credit card",
+      "Debit card",
+      "Contactless mobile payment"
+    ],
+    "extras": [
+      "Family friendly",
+      "Group dining",
+      "Washroom",
+      "Free street parking"
+    ],
+    "mapUrl": "https://www.google.com/maps/place/?q=place_id:ChIJe9cwVADHVTcR_pSm7WDXhwk",
+    "facebookUrl": "https://www.facebook.com/starkababofficial/",
+    "isDemo": true,
+    "heroPhoto": ""
+  },
+  "menu": [
+    {
+      "id": "biryani",
+      "label": "Biryani & khichuri",
+      "items": [
+        {
+          "id": "mutton-kacchi-biryani",
+          "name": "Mutton kacchi biryani",
+          "nameBn": "খাসির কাচ্চি",
+          "description": "Rice and mutton cooked together. Add kebab or extra meat if you are hungry.",
+          "price": 235,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": true,
+          "photo": ""
+        },
+        {
+          "id": "mutton-kacchi-biryani-with-kebab",
+          "name": "Mutton kacchi biryani with kebab",
+          "nameBn": "",
+          "description": "",
+          "price": 265,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "mutton-basmati-kacchi-biryani",
+          "name": "Mutton basmati kacchi biryani",
+          "nameBn": "",
+          "description": "",
+          "price": 275,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "kacchi-extra-meat",
+          "name": "Kacchi extra meat",
+          "nameBn": "",
+          "description": "",
+          "price": 190,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "chicken-biryani",
+          "name": "Chicken biryani",
+          "nameBn": "",
+          "description": "",
+          "price": 195,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "chicken-biryani-with-kebab",
+          "name": "Chicken biryani with kebab",
+          "nameBn": "",
+          "description": "",
+          "price": 225,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "mutton-tehari",
+          "name": "Mutton tehari",
+          "nameBn": "",
+          "description": "",
+          "price": 235,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "beef-tehari",
+          "name": "Beef tehari",
+          "nameBn": "",
+          "description": "",
+          "price": 260,
+          "from": false,
+          "other": true,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "mutton-bhuna-khichuri",
+          "name": "Mutton bhuna khichuri",
+          "nameBn": "",
+          "description": "",
+          "price": 235,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "mutton-bhuna-khichuri-with-kebab",
+          "name": "Mutton bhuna khichuri with kebab",
+          "nameBn": "",
+          "description": "",
+          "price": 265,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "kebab",
+      "label": "Kebab & grill",
+      "items": [
+        {
+          "id": "beef-sheek-kebab-1-skewer",
+          "name": "Beef sheek kebab (1 skewer)",
+          "nameBn": "গরুর শিক কাবাব",
+          "description": "One skewer from the grill. Order it with paratha.",
+          "price": 140,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": true,
+          "photo": ""
+        },
+        {
+          "id": "deshi-chicken-tikka",
+          "name": "Deshi chicken tikka",
+          "nameBn": "",
+          "description": "",
+          "price": 260,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "chicken-tawa-jhal-fry",
+          "name": "Chicken tawa jhal fry",
+          "nameBn": "",
+          "description": "",
+          "price": 240,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "curry",
+      "label": "Meat curry",
+      "items": [
+        {
+          "id": "mutton-leg-roast-1-pc",
+          "name": "Mutton leg roast (1 pc)",
+          "nameBn": "খাসির লেগ রোস্ট",
+          "description": "One whole piece. Goes well with special naan or plain polao.",
+          "price": 390,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": true,
+          "photo": ""
+        },
+        {
+          "id": "mutton-kala-bhuna",
+          "name": "Mutton kala bhuna",
+          "nameBn": "",
+          "description": "",
+          "price": 190,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "mutton-chui-jhal",
+          "name": "Mutton chui jhal",
+          "nameBn": "",
+          "description": "",
+          "price": 190,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "mutton-rezala",
+          "name": "Mutton rezala",
+          "nameBn": "",
+          "description": "",
+          "price": 190,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "mutton-aloo-gosht",
+          "name": "Mutton aloo gosht",
+          "nameBn": "",
+          "description": "",
+          "price": 190,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "beef-bhuna",
+          "name": "Beef bhuna",
+          "nameBn": "",
+          "description": "",
+          "price": 190,
+          "from": false,
+          "other": true,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "chicken-mosallam-half-plate",
+          "name": "Chicken mosallam (half plate)",
+          "nameBn": "",
+          "description": "",
+          "price": 185,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "chicken-roast-single",
+          "name": "Chicken roast (single)",
+          "nameBn": "",
+          "description": "",
+          "price": 150,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "chicken-jhal-fry-broiler",
+          "name": "Chicken jhal fry (broiler)",
+          "nameBn": "",
+          "description": "",
+          "price": 145,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "deshi-chicken-jhal-fry",
+          "name": "Deshi chicken jhal fry",
+          "nameBn": "",
+          "description": "",
+          "price": 150,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "label": "Fish",
+      "items": [
+        {
+          "id": "rupchanda",
+          "name": "Rupchanda",
+          "nameBn": "",
+          "description": "",
+          "price": 380,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "prawn-half",
+          "name": "Prawn (half)",
+          "nameBn": "",
+          "description": "",
+          "price": 280,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "rui-big-piece",
+          "name": "Rui (big piece)",
+          "nameBn": "",
+          "description": "",
+          "price": 250,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "boal",
+          "name": "Boal",
+          "nameBn": "",
+          "description": "",
+          "price": 380,
+          "from": false,
+          "other": true,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "ayer",
+          "name": "Ayer",
+          "nameBn": "",
+          "description": "",
+          "price": 350,
+          "from": false,
+          "other": true,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "rice-bread",
+      "label": "Rice, bread & sides",
+      "items": [
+        {
+          "id": "plain-polao-per-person",
+          "name": "Plain polao (per person)",
+          "nameBn": "",
+          "description": "",
+          "price": 90,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "plain-rice-big",
+          "name": "Plain rice (big)",
+          "nameBn": "",
+          "description": "",
+          "price": 40,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "special-naan",
+          "name": "Special naan",
+          "nameBn": "",
+          "description": "",
+          "price": 35,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "special-paratha",
+          "name": "Special paratha",
+          "nameBn": "",
+          "description": "",
+          "price": 35,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "plain-paratha",
+          "name": "Plain paratha",
+          "nameBn": "",
+          "description": "",
+          "price": 15,
+          "from": false,
+          "other": true,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "patla-naan",
+          "name": "Patla naan",
+          "nameBn": "",
+          "description": "",
+          "price": 25,
+          "from": false,
+          "other": true,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "masoor-dal",
+          "name": "Masoor dal",
+          "nameBn": "",
+          "description": "",
+          "price": 22,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "mixed-vegetable",
+          "name": "Mixed vegetable",
+          "nameBn": "",
+          "description": "",
+          "price": 42,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "chinese-vegetable",
+          "name": "Chinese vegetable",
+          "nameBn": "",
+          "description": "",
+          "price": 75,
+          "from": true,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "egg-omelette",
+          "name": "Egg omelette",
+          "nameBn": "",
+          "description": "",
+          "price": 25,
+          "from": false,
+          "other": true,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "id": "sweet-drinks",
+      "label": "Dessert & drinks",
+      "items": [
+        {
+          "id": "faluda",
+          "name": "Faluda",
+          "nameBn": "ফালুদা",
+          "description": "A cold, sweet finish after a heavy plate.",
+          "price": 130,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": true,
+          "photo": ""
+        },
+        {
+          "id": "firni",
+          "name": "Firni",
+          "nameBn": "",
+          "description": "",
+          "price": 35,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "pudding",
+          "name": "Pudding",
+          "nameBn": "",
+          "description": "",
+          "price": 70,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "doi-small",
+          "name": "Doi (small)",
+          "nameBn": "",
+          "description": "",
+          "price": 70,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "doi-1-kg",
+          "name": "Doi (1 kg)",
+          "nameBn": "",
+          "description": "",
+          "price": 350,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "sweet-lassi",
+          "name": "Sweet lassi",
+          "nameBn": "",
+          "description": "",
+          "price": 80,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "labang-1-litre",
+          "name": "Labang (1 litre)",
+          "nameBn": "",
+          "description": "",
+          "price": 250,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "malta-juice",
+          "name": "Malta juice",
+          "nameBn": "",
+          "description": "",
+          "price": 160,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "papaya-juice-glass",
+          "name": "Papaya juice (glass)",
+          "nameBn": "",
+          "description": "",
+          "price": 80,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "coffee",
+          "name": "Coffee",
+          "nameBn": "",
+          "description": "",
+          "price": 75,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        },
+        {
+          "id": "tea",
+          "name": "Tea",
+          "nameBn": "",
+          "description": "",
+          "price": 40,
+          "from": false,
+          "other": false,
+          "available": true,
+          "featured": false,
+          "photo": ""
+        }
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "banani",
+      "area": "Banani",
+      "address": "House 15, Road 17, Block C, Banani",
+      "phone": "01795-201347",
+      "oldPhone": ""
+    },
+    {
+      "id": "dhanmondi-2",
+      "area": "Dhanmondi 2",
+      "address": "Star Complex, 22 Bir Uttom M.A. Rob Road, Road 2, Dhanmondi",
+      "phone": "",
+      "oldPhone": "9676847, 9664977"
+    },
+    {
+      "id": "satmasjid-road",
+      "area": "Satmasjid Road",
+      "address": "754 Satmasjid Road, Dhanmondi",
+      "phone": "",
+      "oldPhone": "8142201"
+    },
+    {
+      "id": "thatari-bazar",
+      "area": "Thatari Bazar",
+      "address": "101, 102 B.C.O. Road, Thatari Bazar",
+      "phone": "",
+      "oldPhone": "7123823, 7119781"
+    },
+    {
+      "id": "wari",
+      "area": "Wari",
+      "address": "Hotel Super Ltd, 17/18 Joy Kali Mandir Road, Rankin Street, Wari",
+      "phone": "",
+      "oldPhone": "7121535"
+    },
+    {
+      "id": "karwan-bazar",
+      "area": "Karwan Bazar",
+      "address": "44/A, 47 Kazi Nazrul Islam Avenue, Karwan Bazar",
+      "phone": "",
+      "oldPhone": "8125331"
+    },
+    {
+      "id": "farmgate",
+      "area": "Farmgate",
+      "address": "New Star Hotel and Restaurant, 96 Green Road, Farmgate",
+      "phone": "",
+      "oldPhone": "9128576"
+    },
+    {
+      "id": "gulistan",
+      "area": "Gulistan",
+      "address": "Rajdhani Hotel and Restaurant, near Bangabandhu Stadium, Gulistan",
+      "phone": "",
+      "oldPhone": "9571470"
+    },
+    {
+      "id": "elephant-road",
+      "area": "Elephant Road",
+      "address": "Star Palace, 6-67 Elephant Road",
+      "phone": "",
+      "oldPhone": "9667793"
+    },
+    {
+      "id": "bangshal",
+      "area": "Bangshal",
+      "address": "54/55 Kazi Alauddin Road, near Bangabazar",
+      "phone": "",
+      "oldPhone": "7341691"
+    }
+  ]
+}
