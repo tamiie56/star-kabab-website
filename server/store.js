@@ -1,6 +1,6 @@
 // Data storage:
 //   Nijer computer / VPS : server/db/ folder e JSON file
-//   Vercel               : Upstash Redis (Vercel Storage tab theke add korte hoy)
+//   Supabase             : SUPABASE_URL ar SUPABASE_SECRET_KEY dile (Vercel e eta lagbe)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,55 +9,95 @@ import { HttpError } from './validate.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const loadSeed = () => JSON.parse(fs.readFileSync(path.join(here, 'seed.json'), 'utf8'));
 
-const redisUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const redisToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const supabaseUrl = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+const supabaseKey = (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)?.trim();
+const BUCKET = 'sk-uploads';
 
-function redisStore() {
-  async function run(...command) {
-    const response = await fetch(redisUrl, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${redisToken}` },
-      body: JSON.stringify(command),
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || data.error) throw new Error(`Redis ${command[0]} failed: ${data.error || response.status}`);
-    return data.result;
+function supabaseStore() {
+  // Notun secret key (sb_secret_...) shudhu apikey header e jay.
+  // Purono service_role key (eyJ...) Authorization header eo lage.
+  const auth = {
+    apikey: supabaseKey,
+    ...(supabaseKey.startsWith('eyJ') && { Authorization: `Bearer ${supabaseKey}` }),
+  };
+
+  const broken = (detail) => {
+    console.error(`Supabase: ${detail}`);
+    return new HttpError(503, 'The database could not be reached. Please try again later.');
+  };
+
+  async function request(path, options = {}) {
+    let response;
+    try {
+      response = await fetch(`${supabaseUrl}${path}`, { ...options, headers: { ...auth, ...options.headers } });
+    } catch (error) {
+      throw broken(error.message);
+    }
+    return response;
   }
-  const key = (name) => `star-kabab:${name}`;
+
+  async function rest(path, { method = 'GET', body, prefer } = {}) {
+    const response = await request(`/rest/v1/${path}`, {
+      method,
+      body: body && JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', ...(prefer && { Prefer: prefer }) },
+    });
+    const text = await response.text();
+    if (!response.ok) throw broken(`${method} ${path.split('?')[0]} -> ${response.status} ${text}`);
+    return text ? JSON.parse(text) : null;
+  }
+
+  const table = (name) => `sk_${name}`;
+
+  async function find(name, id) {
+    const rows = await rest(`${table(name)}?id=eq.${encodeURIComponent(id)}&select=data`);
+    return rows[0]?.data ?? null;
+  }
 
   return {
-    // Admin save na kora porjonto seed.json er data dekhay.
+    // Admin save na kora porjonto (ba database e somossa hole) seed.json er menu dekhay.
     async getSite() {
-      const saved = await run('GET', key('site'));
-      return saved ? JSON.parse(saved) : loadSeed();
+      try {
+        const rows = await rest('sk_site?id=eq.1&select=data');
+        return rows[0]?.data ?? loadSeed();
+      } catch {
+        return loadSeed();
+      }
     },
-    saveSite: (site) => run('SET', key('site'), JSON.stringify(site)),
+    saveSite: (site) =>
+      rest('sk_site', { method: 'POST', body: { id: 1, data: site }, prefer: 'resolution=merge-duplicates' }),
     async list(name) {
-      const rows = (await run('HVALS', key(name))).map((row) => JSON.parse(row));
-      return rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      const rows = await rest(`${table(name)}?select=data&order=created_at.desc&limit=300`);
+      return rows.map((row) => row.data);
     },
-    add: (name, row) => run('HSET', key(name), row.id, JSON.stringify(row)),
+    find,
+    add: (name, row) =>
+      rest(table(name), { method: 'POST', body: { id: row.id, created_at: row.createdAt, data: row } }),
     async update(name, id, changes) {
-      const saved = await run('HGET', key(name), id);
-      if (!saved) return null;
-      const row = { ...JSON.parse(saved), ...changes };
-      await run('HSET', key(name), id, JSON.stringify(row));
+      const current = await find(name, id);
+      if (!current) return null;
+      const row = { ...current, ...changes };
+      await rest(`${table(name)}?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: { data: row } });
       return row;
     },
-    saveUpload: (name, data) => run('SET', key(`upload:${name}`), data.toString('base64')),
+    async saveUpload(name, data) {
+      const type = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }[name.split('.').pop()];
+      const response = await request(`/storage/v1/object/${BUCKET}/${name}`, {
+        method: 'POST',
+        body: data,
+        headers: { 'Content-Type': type },
+      });
+      if (!response.ok) throw broken(`upload -> ${response.status} ${await response.text()}`);
+    },
     async readUpload(name) {
-      const saved = await run('GET', key(`upload:${name}`));
-      return saved ? Buffer.from(saved, 'base64') : null;
+      const response = await request(`/storage/v1/object/${BUCKET}/${name}`);
+      return response.ok ? Buffer.from(await response.arrayBuffer()) : null;
     },
-    async hit(id, seconds) {
-      const count = await run('INCR', key(`limit:${id}`));
-      if (count === 1) await run('EXPIRE', key(`limit:${id}`), seconds);
-      return count;
-    },
+    hit: (id, seconds) => rest('rpc/sk_hit', { method: 'POST', body: { p_id: id, p_seconds: seconds } }),
   };
 }
 
-// Vercel e Redis connect na korle menu dekha jabe, kintu kichu save hobe na.
+// Vercel e Supabase connect na korle menu dekha jabe, kintu kichu save hobe na.
 function readOnlyStore() {
   const unavailable = () => {
     throw new HttpError(503, 'Storage is not connected yet, so this cannot be saved.');
@@ -65,6 +105,7 @@ function readOnlyStore() {
   return {
     getSite: async () => loadSeed(),
     list: async () => [],
+    find: async () => null,
     readUpload: async () => null,
     saveSite: unavailable,
     add: unavailable,
@@ -106,6 +147,7 @@ function fileStore() {
     getSite: async () => read('site'),
     saveSite: async (site) => write('site', site),
     list: async (name) => read(name),
+    find: async (name, id) => read(name).find((r) => r.id === id) ?? null,
     add: async (name, row) => write(name, [row, ...read(name)]),
     async update(name, id, changes) {
       const rows = read(name);
@@ -130,7 +172,7 @@ function fileStore() {
 }
 
 function createStore() {
-  if (redisUrl && redisToken) return redisStore();
+  if (supabaseUrl && supabaseKey) return supabaseStore();
   return process.env.VERCEL ? readOnlyStore() : fileStore();
 }
 

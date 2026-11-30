@@ -58,10 +58,8 @@ async function trackOrder({ req, query }) {
   await limit(req, 'track', 60);
   const phone = v.mobile(query.get('phone'));
   const code = v.text(query.get('code'), 'Order code', { max: 20 }).toUpperCase();
-  const order = (await store.list('orders')).find(
-    (o) => o.id === code && (o.phone === phone || o.phoneKey === phoneKey(phone)),
-  );
-  if (!order) throw new v.HttpError(404, 'No order matches that code and mobile number.');
+  const order = await store.find('orders', code);
+  if (!order || (order.phone !== phone && order.phoneKey !== phoneKey(phone))) throw new v.HttpError(404, 'No order matches that code and mobile number.');
   const { id, status, type, items, total, createdAt } = order;
   return { id, status, type, items, total, createdAt };
 }

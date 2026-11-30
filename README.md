@@ -1,4 +1,4 @@
-# Star Kabab & Restaurant website (React + Node)
+# Star Kabab & Restaurant website (React + Node + Supabase)
 
 ## Chalanor niyom
 Node.js 20.19+ ba 22.12+ lagbe.
@@ -27,11 +27,18 @@ Live server e:
 ## Vercel e deploy
 1. Project GitHub e push korun (`server/db`, `.env` push hoy na).
 2. Vercel > Create New > Project > repo Import. Framework: Vite.
-3. Environment Variables e `ADMIN_PASSWORD` (lomba, kothin password) dian, tarpor Deploy.
-4. Project > Storage theke **Upstash for Redis** (free plan) add kore project e connect korun.
-5. Deployments theke ekbar **Redeploy** korun.
+3. Environment Variables e `ADMIN_PASSWORD` dian, tarpor Deploy.
 
-Redis na thakle menu dekha jabe, kintu order, reservation ar admin save kaj korbe na.
+## Supabase connect
+1. Supabase e project banan (region: Southeast Asia, Singapore).
+2. SQL Editor e `supabase/schema.sql` er puro lekha paste kore Run.
+3. Project URL (Connect button) ar secret key (Settings > API Keys, `sb_secret_...`) nin.
+4. Vercel > Environment Variables: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`.
+5. Redeploy.
+
+Secret key chat, GitHub ba frontend code e kokhono diben na. `VITE_` prefix diben na.
+Supabase er region onno hole `vercel.json` er `regions` bodlan (Singapore `sin1`, Mumbai `bom1`, Sydney `syd1`).
+Local computer e `.env` e ei duita variable dile local server o Supabase use korbe.
 
 ## Live korar age
 - Demo mode (`isDemo: true`) e online site customer er naam, phone, address save kore na.
@@ -40,7 +47,7 @@ Redis na thakle menu dekha jabe, kintu order, reservation ar admin save kaj korb
 - Order/reservation er SMS ba email notification nei; staff ke admin panel khola rakhte hobe.
 - Menu price, branch phone number verify korun.
 - Vercel Hobby plan non-commercial use er jonno. Business er jonno plan er terms dekhun.
-- `isDemo` bodlate `server/seed.json` (Vercel e admin save korar age) ba Redis er `star-kabab:site` key.
+- `isDemo` bodlate `server/seed.json` (Vercel e admin save korar age) ba Supabase er `sk_site` table.
 
 ## Sources
 - https://dhakaeats.com/restaurants/star-kabab-restaurant/
