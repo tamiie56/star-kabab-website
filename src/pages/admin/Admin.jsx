@@ -78,10 +78,7 @@ export default function Admin() {
           <button
             type="button"
             className="btn btn-outline"
-            onClick={() => {
-              api('/admin/logout', { method: 'POST', body: {}, token }).catch(() => {});
-              save('');
-            }}
+            onClick={() => save('')}
           >
             Sign out
           </button>

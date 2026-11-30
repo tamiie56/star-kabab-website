@@ -24,13 +24,23 @@ Live server e:
   (admin er kora change muche jabe).
 - Order, reservation, photo: `server/db/` (backup rakhben, git e jay na).
 
+## Vercel e deploy
+1. Project GitHub e push korun (`server/db`, `.env` push hoy na).
+2. Vercel > Create New > Project > repo Import. Framework: Vite.
+3. Environment Variables e `ADMIN_PASSWORD` (lomba, kothin password) dian, tarpor Deploy.
+4. Project > Storage theke **Upstash for Redis** (free plan) add kore project e connect korun.
+5. Deployments theke ekbar **Redeploy** korun.
+
+Redis na thakle menu dekha jabe, kintu order, reservation ar admin save kaj korbe na.
+
 ## Live korar age
-- Hosting e Node server ar persistent disk lagbe (shudhu static hosting e hobe na).
-- HTTPS use korun, strong ADMIN_PASSWORD din.
-- Reverse proxy er pichone rate limit shob visitor er jonno ek sathe count hobe. Proxy te alada rate limit din.
+- Demo mode (`isDemo: true`) e online site customer er naam, phone, address save kore na.
+- `vercel.json` er `X-Robots-Tag: noindex` er karone Google e site ashbe na. Official hole sorie din.
+- Owner er permission chara official site hisebe chalaben na.
 - Order/reservation er SMS ba email notification nei; staff ke admin panel khola rakhte hobe.
 - Menu price, branch phone number verify korun.
-- Demo notice soraate `server/db/site.json` e `"isDemo": false` (owner er permission thakle).
+- Vercel Hobby plan non-commercial use er jonno. Business er jonno plan er terms dekhun.
+- `isDemo` bodlate `server/seed.json` (Vercel e admin save korar age) ba Redis er `star-kabab:site` key.
 
 ## Sources
 - https://dhakaeats.com/restaurants/star-kabab-restaurant/

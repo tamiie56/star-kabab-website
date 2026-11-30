@@ -47,7 +47,7 @@ export default function Inbox({ kind, token, onExpired }) {
                 {options[kind].map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
               </select>
             </header>
-            <p>{r.name}, <a href={`tel:${r.phone}`}>{r.phone}</a></p>
+            <p>{r.name}{r.phone ? <>, <a href={`tel:${r.phone}`}>{r.phone}</a></> : ', phone not stored'}</p>
             {kind === 'orders' ? (
               <>
                 <p>{r.type === 'delivery' ? `Delivery: ${r.address}` : 'Takeaway'}</p>

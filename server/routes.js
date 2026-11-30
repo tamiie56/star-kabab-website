@@ -1,8 +1,7 @@
 import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
-import { read, write, uploadDir } from './store.js';
-import { login, logout, requireAdmin } from './auth.js';
+import { store } from './store.js';
+import { login, requireAdmin } from './auth.js';
+import { isPrivateDemo, phoneKey, protect } from './privacy.js';
 import * as v from './validate.js';
 
 export const ORDER_STATUS = ['new', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled'];
@@ -14,18 +13,18 @@ const dhakaNow = () =>
   new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Dhaka', dateStyle: 'short', timeStyle: 'short' }).format(new Date());
 
 // Simple rate limit: ek IP theke 10 minute e koybar request kora jabe.
-const hits = new Map();
-function limit(req, bucket, max) {
-  const key = `${bucket}:${req.socket.remoteAddress}`;
-  const now = Date.now();
-  const recent = (hits.get(key) || []).filter((t) => now - t < 10 * 60 * 1000);
-  if (recent.length >= max) throw new v.HttpError(429, 'Too many attempts. Please wait a few minutes.');
-  hits.set(key, [...recent, now]);
+async function limit(req, bucket, max) {
+  // Vercel e ashol visitor IP header e ashe.
+  const ip = (process.env.VERCEL && req.headers['x-forwarded-for']?.split(',')[0]) || req.socket.remoteAddress;
+  if ((await store.hit(`${bucket}:${ip}`, 600)) > max) {
+    throw new v.HttpError(429, 'Too many attempts. Please wait a few minutes.');
+  }
 }
 
-function createOrder({ req, body }) {
-  limit(req, 'order', 20);
-  const dishes = new Map(read('site').menu.flatMap((c) => c.items).map((i) => [i.id, i]));
+async function createOrder({ req, body }) {
+  await limit(req, 'order', 20);
+  const site = await store.getSite();
+  const dishes = new Map(site.menu.flatMap((c) => c.items).map((i) => [i.id, i]));
   if (!Array.isArray(body.items) || !body.items.length || body.items.length > 60) {
     throw new v.HttpError(400, 'Your cart is empty.');
   }
@@ -51,23 +50,26 @@ function createOrder({ req, body }) {
     items,
     total: items.reduce((sum, i) => sum + i.price * i.qty, 0),
   };
-  write('orders', [order, ...read('orders')]);
+  await store.add('orders', protect(order, site));
   return order;
 }
 
-function trackOrder({ req, query }) {
-  limit(req, 'track', 60);
+async function trackOrder({ req, query }) {
+  await limit(req, 'track', 60);
   const phone = v.mobile(query.get('phone'));
   const code = v.text(query.get('code'), 'Order code', { max: 20 }).toUpperCase();
-  const order = read('orders').find((o) => o.id === code && o.phone === phone);
+  const order = (await store.list('orders')).find(
+    (o) => o.id === code && (o.phone === phone || o.phoneKey === phoneKey(phone)),
+  );
   if (!order) throw new v.HttpError(404, 'No order matches that code and mobile number.');
   const { id, status, type, items, total, createdAt } = order;
   return { id, status, type, items, total, createdAt };
 }
 
-function createReservation({ req, body }) {
-  limit(req, 'booking', 20);
-  const { branches, restaurant } = read('site');
+async function createReservation({ req, body }) {
+  await limit(req, 'booking', 20);
+  const site = await store.getSite();
+  const { branches, restaurant } = site;
   const date = v.text(body.date, 'Date', { max: 10 });
   const time = v.text(body.time, 'Time', { max: 5 });
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
@@ -90,23 +92,21 @@ function createReservation({ req, body }) {
     phone: v.mobile(body.phone),
     note: v.text(body.note, 'Note', { max: 300, required: false }),
   };
-  write('reservations', [booking, ...read('reservations')]);
+  await store.add('reservations', protect(booking, site));
   return booking;
 }
 
 function setStatus(collection, allowed) {
-  return ({ req, body, params }) => {
+  return async ({ req, body, params }) => {
     requireAdmin(req);
-    const rows = read(collection);
-    const row = rows.find((r) => r.id === params[0]);
+    const status = v.oneOf(body.status, 'status', allowed);
+    const row = await store.update(collection, params[0], { status });
     if (!row) throw new v.HttpError(404, 'Not found.');
-    row.status = v.oneOf(body.status, 'status', allowed);
-    write(collection, rows);
     return row;
   };
 }
 
-function upload({ req, body }) {
+async function upload({ req, body }) {
   requireAdmin(req);
   const data = Buffer.from(String(body.data || ''), 'base64');
   // File er extension na, ashol content dekhe type thik kora hoy.
@@ -117,31 +117,35 @@ function upload({ req, body }) {
   if (!ext) throw new v.HttpError(400, 'Use a JPG, PNG or WebP photo.');
   if (data.length > 3 * 1024 * 1024) throw new v.HttpError(400, 'Photo must be smaller than 3 MB.');
   const name = `${crypto.randomUUID()}.${ext}`;
-  fs.writeFileSync(path.join(uploadDir, name), data);
+  await store.saveUpload(name, data);
   return { url: `/uploads/${name}` };
 }
 
+async function getSite() {
+  const site = await store.getSite();
+  return { ...site, privateDemo: isPrivateDemo(site) };
+}
+
 export const routes = [
-  ['GET', /^\/api\/site$/, () => read('site')],
+  ['GET', /^\/api\/site$/, getSite],
   ['POST', /^\/api\/orders$/, createOrder],
   ['GET', /^\/api\/orders\/track$/, trackOrder],
   ['POST', /^\/api\/reservations$/, createReservation],
-  ['POST', /^\/api\/admin\/login$/, ({ req, body }) => {
-    limit(req, 'login', 10);
+  ['POST', /^\/api\/admin\/login$/, async ({ req, body }) => {
+    await limit(req, 'login', 10);
     return { token: login(body.password) };
   }],
-  ['POST', /^\/api\/admin\/logout$/, ({ req }) => ({ ok: logout(req) })],
-  ['GET', /^\/api\/admin\/inbox$/, ({ req }) => {
+  ['GET', /^\/api\/admin\/inbox$/, async ({ req }) => {
     requireAdmin(req);
-    return { orders: read('orders'), reservations: read('reservations') };
+    return { orders: await store.list('orders'), reservations: await store.list('reservations') };
   }],
   ['PATCH', /^\/api\/admin\/orders\/([\w-]+)$/, setStatus('orders', ORDER_STATUS)],
   ['PATCH', /^\/api\/admin\/reservations\/([\w-]+)$/, setStatus('reservations', BOOKING_STATUS)],
-  ['PUT', /^\/api\/admin\/site$/, ({ req, body }) => {
+  ['PUT', /^\/api\/admin\/site$/, async ({ req, body }) => {
     requireAdmin(req);
-    const next = v.site(body, read('site'));
-    write('site', next);
-    return next;
+    const next = v.site(body, await store.getSite());
+    await store.saveSite(next);
+    return { ...next, privateDemo: isPrivateDemo(next) };
   }],
   ['POST', /^\/api\/admin\/upload$/, upload],
 ];
