@@ -35,7 +35,9 @@ export function oneOf(value, label, options) {
 
 function photo(value) {
   const clean = text(value, 'Photo', { max: 300, required: false });
-  if (clean && !/^\/uploads\/[\w-]+\.(jpg|png|webp)$/.test(clean)) fail('Upload the photo from the admin panel.');
+  const uploaded = /^\/uploads\/[\w-]+\.(jpg|png|webp)$/;
+  const stock = /^https:\/\/images\.pexels\.com\/photos\/\d+\/[\w-]+\.jpe?g(\?[\w=&-]*)?$/;
+  if (clean && !uploaded.test(clean) && !stock.test(clean)) fail('Upload the photo from the admin panel.');
   return clean;
 }
 

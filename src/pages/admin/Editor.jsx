@@ -130,7 +130,7 @@ export default function Editor({ tab, token, onExpired }) {
           <Field label="Closes" type="time" value={clock(r.closes)} onChange={(e) => change((d) => { d.restaurant.closes = toMinutes(e.target.value); })} />
           <div className="full">
             <PhotoInput label="Upload home page photo" value={r.heroPhoto} token={token} onError={handle} onChange={(url) => change((d) => { d.restaurant.heroPhoto = url; })} />
-            <p className="fine">Use a wide photo, at least 1600 pixels across.</p>
+            <p className="fine">This becomes the first slide on the home page. Use a wide photo, at least 1600 pixels across.</p>
           </div>
         </div>
       )}

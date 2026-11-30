@@ -25,6 +25,16 @@ export function write(name, data) {
 if (!fs.existsSync(file('site'))) {
   fs.copyFileSync(path.join(here, 'seed.json'), file('site'));
 }
+// Purono database e photo na thakle ekbar seed theke boshay. Admin er upload kora photo bodlay na.
+const current = read('site');
+if (!current.restaurant.photosVersion) {
+  const seed = JSON.parse(fs.readFileSync(path.join(here, 'seed.json'), 'utf8'));
+  const photos = new Map(seed.menu.flatMap((c) => c.items).map((i) => [i.id, i.photo]));
+  for (const item of current.menu.flatMap((c) => c.items)) item.photo ||= photos.get(item.id) || '';
+  current.restaurant.photosVersion = 1;
+  write('site', current);
+}
+
 for (const name of ['orders', 'reservations']) {
   if (!fs.existsSync(file(name))) write(name, []);
 }

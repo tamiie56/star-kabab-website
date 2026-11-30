@@ -1,4 +1,7 @@
 import { useSite } from '../lib/site.jsx';
+import { banners } from '../lib/photos.js';
+import Photo from '../components/Photo.jsx';
+import Reveal from '../components/Reveal.jsx';
 import PageTitle from '../components/PageTitle.jsx';
 
 export default function About() {
@@ -12,7 +15,7 @@ export default function About() {
 
   return (
     <>
-      <PageTitle title="About us" />
+      <PageTitle photo={banners.about} title="About us" />
       <div className="wrap section split">
         <div>
           <h2>Since {restaurant.established}</h2>
@@ -26,6 +29,9 @@ export default function About() {
             ({restaurant.rating.source}).
           </p>
         </div>
+        <Reveal>
+          <Photo src={banners.story} alt="Cook preparing food at an outdoor grill" className="story-photo" />
+        </Reveal>
         <dl className="info">
           {facts.map(([title, list]) => (
             <div key={title}>

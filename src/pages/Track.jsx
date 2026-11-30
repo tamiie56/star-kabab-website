@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
 import { STATUS_LABEL, dateTime, taka } from '../lib/format.js';
 import Field from '../components/Field.jsx';
+import { banners } from '../lib/photos.js';
 import PageTitle from '../components/PageTitle.jsx';
 
 export default function Track() {
@@ -31,7 +32,7 @@ export default function Track() {
 
   return (
     <>
-      <PageTitle title="Track order" text="Enter your order code and the mobile number you used." />
+      <PageTitle photo={banners.order} title="Track order" text="Enter your order code and the mobile number you used." />
       <div className="wrap section narrow">
         <form
           className="form"

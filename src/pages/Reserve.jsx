@@ -4,6 +4,7 @@ import { useSite } from '../lib/site.jsx';
 import { clock, dhakaToday } from '../lib/format.js';
 import DemoNote from '../components/DemoNote.jsx';
 import Field from '../components/Field.jsx';
+import { banners } from '../lib/photos.js';
 import PageTitle from '../components/PageTitle.jsx';
 
 export default function Reserve() {
@@ -32,7 +33,7 @@ export default function Reserve() {
 
   return (
     <>
-      <PageTitle title="Reserve a table" text="Send a request for your family or group." />
+      <PageTitle photo={banners.reserve} title="Reserve a table" text="Send a request for your family or group." />
       <div className="wrap section narrow">
         {done ? (
           <div role="status">

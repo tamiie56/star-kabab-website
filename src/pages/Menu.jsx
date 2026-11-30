@@ -5,6 +5,10 @@ import { Link } from '../lib/router.jsx';
 import { taka } from '../lib/format.js';
 import AddButton from '../components/AddButton.jsx';
 import Price from '../components/Price.jsx';
+import Photo from '../components/Photo.jsx';
+import Reveal from '../components/Reveal.jsx';
+import { categoryPhotos } from '../lib/photos.js';
+import { banners } from '../lib/photos.js';
 import PageTitle from '../components/PageTitle.jsx';
 
 export default function Menu() {
@@ -24,7 +28,7 @@ export default function Menu() {
 
   return (
     <>
-      <PageTitle title="Menu" text="Add dishes to your cart and order for delivery or takeaway." />
+      <PageTitle photo={banners.menu} title="Menu" text="Add dishes to your cart and order for delivery or takeaway." />
       <div className="menu-tools">
         <div className="wrap">
           <input
@@ -46,11 +50,14 @@ export default function Menu() {
         {groups.length === 0 && <p>No dish matches “{query}”. Try a shorter word.</p>}
         {groups.map((c) => (
           <section key={c.id} id={c.id} className="menu-group">
-            <h2>{c.label}</h2>
+            <Reveal className="group-head">
+              <Photo src={categoryPhotos[c.id]} />
+              <h2>{c.label}</h2>
+            </Reveal>
             <ul>
               {c.items.map((dish) => (
                 <li key={dish.id} className={dish.available ? 'dish' : 'dish is-off'}>
-                  {dish.photo && <img src={dish.photo} alt="" loading="lazy" />}
+                  {dish.photo && <Photo src={dish.photo} />}
                   <div className="dish-info">
                     <h3>{dish.name}{dish.other && <sup> †</sup>}</h3>
                     {dish.description && <p>{dish.description}</p>}

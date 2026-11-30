@@ -30,6 +30,7 @@ export default function Footer() {
       <div className="wrap footer-base">
         <p>© {new Date().getFullYear()} {restaurant.name}</p>
         {restaurant.isDemo && <p>Demo website, not the official site. Information comes from public listings.</p>}
+        <p>Food photos are illustrative. <Link to="/photo-credits">Photo credits</Link></p>
         <Link to="/admin">Staff login</Link>
       </div>
     </footer>

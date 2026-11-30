@@ -7,6 +7,7 @@ import { taka } from '../lib/format.js';
 import AddButton from '../components/AddButton.jsx';
 import DemoNote from '../components/DemoNote.jsx';
 import Field from '../components/Field.jsx';
+import { banners } from '../lib/photos.js';
 import PageTitle from '../components/PageTitle.jsx';
 
 const empty = { type: 'delivery', name: '', phone: '', address: '', note: '' };
@@ -42,7 +43,7 @@ export default function Cart() {
   if (placed) {
     return (
       <>
-        <PageTitle title="Order placed" />
+        <PageTitle photo={banners.order} title="Order placed" />
         <div className="wrap section narrow">
           <p>Keep this code to check your order.</p>
           <p className="code">{placed.id}</p>
@@ -60,7 +61,7 @@ export default function Cart() {
   if (!lines.length) {
     return (
       <>
-        <PageTitle title="Your cart" />
+        <PageTitle photo={banners.order} title="Your cart" />
         <div className="wrap section narrow">
           <p>Your cart is empty. Choose a dish from the menu to start an order.</p>
           <div className="actions"><Link to="/menu" className="btn btn-primary">Open menu</Link></div>
@@ -71,7 +72,7 @@ export default function Cart() {
 
   return (
     <>
-      <PageTitle title="Checkout" />
+      <PageTitle photo={banners.order} title="Checkout" />
       <div className="wrap section checkout">
         <form onSubmit={submit} className="form">
           <fieldset className="choice">

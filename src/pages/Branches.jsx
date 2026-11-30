@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSite } from '../lib/site.jsx';
+import { banners } from '../lib/photos.js';
 import PageTitle from '../components/PageTitle.jsx';
 
 export default function Branches() {
@@ -10,7 +11,7 @@ export default function Branches() {
 
   return (
     <>
-      <PageTitle title="Branches" text="Choose a branch to see it on the map." />
+      <PageTitle photo={banners.branches} title="Branches" text="Choose a branch to see it on the map." />
       <div className="wrap section branch-layout">
         <ul className="branch-list">
           {branches.map((b) => (

@@ -45,6 +45,11 @@ Update zip er file gulo purono folder er upor copy/replace korun, tarpor ei puro
 (egulo ar use hoy na):
 
 - `src/data/` (puro folder)
-- `src/components/`: About.jsx, Branches.jsx, Hero.jsx, Highlights.jsx, KababArt.jsx, MenuBoard.jsx, Visit.jsx
+- `src/components/`: About.jsx, Branches.jsx, Highlights.jsx, KababArt.jsx, MenuBoard.jsx, Visit.jsx
 
 Tarpor `npm install` ebong `npm run dev`.
+
+## Photo
+- Food photo gulo Pexels er free stock photo, internet theke load hoy. Egulo Star Kabab er nijer chobi noy.
+- Slider ar banner er photo: `src/lib/photos.js`. Dish er photo: admin panel.
+- Publish korar age protita photo browser e dekhe nin, dish er sathe mile kina.

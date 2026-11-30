@@ -11,6 +11,7 @@ import Reserve from './pages/Reserve.jsx';
 import Branches from './pages/Branches.jsx';
 import About from './pages/About.jsx';
 import Admin from './pages/admin/Admin.jsx';
+import Credits from './pages/Credits.jsx';
 
 const pages = {
   '/': [Home, 'Dhaka'],
@@ -20,6 +21,7 @@ const pages = {
   '/reserve': [Reserve, 'Reserve a table'],
   '/branches': [Branches, 'Branches'],
   '/about': [About, 'About us'],
+  '/photo-credits': [Credits, 'Photo credits'],
   '/admin': [Admin, 'Staff panel'],
 };
 
@@ -43,7 +45,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main><Page /></main>
+      <main key={path} className="page"><Page /></main>
       <Footer />
     </>
   );
