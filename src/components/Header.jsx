@@ -13,29 +13,18 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { count } = useCart();
   const { restaurant } = useSite();
   const path = usePath();
 
   useEffect(() => setOpen(false), [path]);
 
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 40);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
-
-  // Home page er upore header transparent, scroll korle solid.
-  const clear = path === '/' && !scrolled && !open;
-
   return (
-    <header className={`header${path === '/' ? ' on-home' : ''}${clear ? ' is-clear' : ''}`}>
+    <header className="header">
       <div className="wrap header-row">
         <Link to="/" className="brand">
           <strong>Star Kabab</strong>
-          <span>& Restaurant, since {restaurant.established}</span>
+          <span>& Restaurant</span>
         </Link>
         <nav id="site-nav" className={open ? 'nav is-open' : 'nav'} aria-label="Main">
           {links.map(([to, label]) => (
@@ -44,7 +33,7 @@ export default function Header() {
           <a className="nav-phone" href={`tel:${restaurant.phoneLink}`}>{restaurant.phone}</a>
         </nav>
         <div className="header-actions">
-          <Link to="/cart" className="btn btn-primary">
+          <Link to="/cart" className="btn btn-red">
             Cart{count > 0 && <b key={count} className="badge">{count}</b>}
           </Link>
           <button

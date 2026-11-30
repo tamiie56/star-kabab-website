@@ -27,6 +27,7 @@ export default function Footer() {
           <a href={restaurant.facebookUrl} target="_blank" rel="noreferrer">Facebook</a>
         </nav>
       </div>
+      <p className="footer-word" lang="bn" aria-hidden="true">স্টার কাবাব</p>
       <div className="wrap footer-base">
         <p>© {new Date().getFullYear()} {restaurant.name}</p>
         {restaurant.isDemo && <p>Demo website, not the official site. Information comes from public listings.</p>}

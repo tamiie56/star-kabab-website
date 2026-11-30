@@ -3,12 +3,12 @@
 export const px = (id, width = 900) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
 
-// Home page er slider. dishId diye menu theke naam ar dam ashe.
-export const heroSlides = [
-  { photo: px(36890236, 1920), dishId: 'beef-sheek-kebab-1-skewer' },
-  { photo: px(5695615, 1920), dishId: 'mutton-kacchi-biryani' },
-  { photo: px(9609846, 1920), dishId: 'mutton-kala-bhuna' },
+// Home page er ghurnoman plate. Menu theke ei dish gulor photo, naam ar dam ashe.
+export const heroDishIds = [
+  'mutton-kacchi-biryani', 'beef-sheek-kebab-1-skewer', 'mutton-kala-bhuna', 'deshi-chicken-tikka', 'faluda',
 ];
+
+export const sized = (url, width) => url.replace(/([?&]w=)\d+/, `$1${width}`);
 
 export const categoryPhotos = {
   biryani: px(7394819),
