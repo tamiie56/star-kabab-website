@@ -23,14 +23,12 @@ export default function Login({ notice, onLogin }) {
 
   return (
     <main className="adm adm-login">
-      <div className="adm-cover" style={{ backgroundImage: `url(${px(37080266, 1400)})` }}>
-        <div className="adm-brand">
-          <i aria-hidden="true">★</i>
-          <p>Star Kabab<small>Admin panel</small></p>
+      <div className="wrap adm-login-grid">
+        <div className="adm-pitch">
+          <p className="adm-wordmark">Star Kabab <span>& Restaurant</span></p>
+          <p className="adm-headline">Orders, tables and the menu, in one place.</p>
+          <img className="adm-plate" src={px(7394819, 700)} alt="" />
         </div>
-        <p>Orders, reservations and the menu, in one place.</p>
-      </div>
-      <div className="adm-signin">
         <form className="form" onSubmit={signIn}>
           <div>
             <h1>Admin sign in</h1>
