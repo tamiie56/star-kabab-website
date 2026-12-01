@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from '../../lib/api.js';
 import Field from '../../components/Field.jsx';
+import { px } from '../../lib/photos.js';
 
 export default function Login({ notice, onLogin }) {
   const [password, setPassword] = useState('');
@@ -22,15 +23,25 @@ export default function Login({ notice, onLogin }) {
 
   return (
     <main className="adm adm-login">
-      <form className="form" onSubmit={signIn}>
-        <div>
-          <p className="adm-brand">Star Kabab</p>
-          <h1>Admin sign in</h1>
+      <div className="adm-cover" style={{ backgroundImage: `url(${px(37080266, 1400)})` }}>
+        <div className="adm-brand">
+          <i aria-hidden="true">★</i>
+          <p>Star Kabab<small>Admin panel</small></p>
         </div>
-        <Field label="Admin password" type="password" required autoFocus autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        {(error || notice) && <p className="error" role="alert">{error || notice}</p>}
-        <button className="btn btn-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-      </form>
+        <p>Orders, reservations and the menu, in one place.</p>
+      </div>
+      <div className="adm-signin">
+        <form className="form" onSubmit={signIn}>
+          <div>
+            <h1>Admin sign in</h1>
+            <p className="adm-muted">Enter the staff password to continue.</p>
+          </div>
+          <Field label="Admin password" type="password" required autoFocus autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          {(error || notice) && <p className="adm-alert" role="alert">{error || notice}</p>}
+          <button className="adm-btn adm-btn-main" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+          <a href="/">Back to website</a>
+        </form>
+      </div>
     </main>
   );
 }

@@ -5,6 +5,7 @@ import { api } from '../../lib/api.js';
 export default function useInbox(token, onExpired) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const [updatedAt, setUpdatedAt] = useState(null);
 
   const handle = useCallback(
     (e) => (e.status === 401 ? onExpired() : setError(e.message)),
@@ -12,7 +13,7 @@ export default function useInbox(token, onExpired) {
   );
 
   const load = useCallback(
-    () => api('/admin/inbox', { token }).then((d) => { setData(d); setError(''); }).catch(handle),
+    () => api('/admin/inbox', { token }).then((d) => { setData(d); setError(''); setUpdatedAt(new Date()); }).catch(handle),
     [token, handle],
   );
 
@@ -25,5 +26,5 @@ export default function useInbox(token, onExpired) {
   const update = (kind, id, status) =>
     api(`/admin/${kind}/${id}`, { method: 'PATCH', body: { status }, token }).then(load).catch(handle);
 
-  return { data, error, update };
+  return { data, error, updatedAt, reload: load, update };
 }

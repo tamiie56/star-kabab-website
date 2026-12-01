@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from '../../lib/api.js';
+import Icon from './Icon.jsx';
 
 const toBase64 = (file) =>
   new Promise((resolve, reject) => {
@@ -31,7 +32,8 @@ export default function PhotoInput({ label, value, onChange, token, onError }) {
   return (
     <div className="photo-input">
       {value && <img src={value} alt="" />}
-      <label>
+      <label className="adm-btn">
+        <Icon name="image" />
         {busy ? 'Uploading…' : label}
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick} disabled={busy} />
       </label>
