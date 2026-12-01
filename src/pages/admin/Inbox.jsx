@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api } from '../../lib/api.js';
+import { useState } from 'react';
 import { STATUS_LABEL, dateTime, taka } from '../../lib/format.js';
 
 const options = {
@@ -7,43 +6,32 @@ const options = {
   reservations: ['new', 'confirmed', 'completed', 'cancelled'],
 };
 
-export default function Inbox({ kind, token, onExpired }) {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState('');
-
-  const handle = useCallback(
-    (e) => (e.status === 401 ? onExpired() : setError(e.message)),
-    [onExpired],
+export default function Inbox({ kind, rows, onStatus }) {
+  const [filter, setFilter] = useState('all');
+  const [query, setQuery] = useState('');
+  const search = query.trim().toLowerCase();
+  const shown = rows.filter(
+    (r) => (filter === 'all' || r.status === filter) && `${r.id} ${r.name} ${r.phone}`.toLowerCase().includes(search),
   );
-
-  const load = useCallback(
-    () => api('/admin/inbox', { token }).then((d) => { setData(d); setError(''); }).catch(handle),
-    [token, handle],
-  );
-
-  // Notun order dekhar jonno proti 15 second e refresh.
-  useEffect(() => {
-    load();
-    const timer = setInterval(load, 15000);
-    return () => clearInterval(timer);
-  }, [load]);
-
-  const update = (id, status) =>
-    api(`/admin/${kind}/${id}`, { method: 'PATCH', body: { status }, token }).then(load).catch(handle);
-
-  if (!data) return <p>{error || 'Loading…'}</p>;
-  const rows = data[kind];
 
   return (
     <>
-      {error && <p className="error" role="alert">{error}</p>}
-      {rows.length === 0 && <p>No {kind} yet. New ones appear here automatically.</p>}
+      <div className="adm-filters">
+        <input type="search" aria-label="Search by code, name or phone" placeholder="Search code, name or phone" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <select aria-label="Filter by status" value={filter} onChange={(e) => setFilter(e.target.value)}>
+          <option value="all">All statuses</option>
+          {options[kind].map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
+        </select>
+      </div>
+      {shown.length === 0 && (
+        <p>{rows.length ? 'Nothing matches this search.' : `No ${kind} yet. New ones appear here automatically.`}</p>
+      )}
       <ul className="tickets">
-        {rows.map((r) => (
+        {shown.map((r) => (
           <li key={r.id} data-status={r.status}>
             <header>
               <strong>{r.id}</strong>
-              <select aria-label={`Status of ${r.id}`} value={r.status} onChange={(e) => update(r.id, e.target.value)}>
+              <select aria-label={`Status of ${r.id}`} value={r.status} onChange={(e) => onStatus(kind, r.id, e.target.value)}>
                 {options[kind].map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
               </select>
             </header>

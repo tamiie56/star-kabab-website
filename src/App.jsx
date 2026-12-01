@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { usePath, Link } from './lib/router.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -10,8 +10,10 @@ import Track from './pages/Track.jsx';
 import Reserve from './pages/Reserve.jsx';
 import Branches from './pages/Branches.jsx';
 import About from './pages/About.jsx';
-import Admin from './pages/admin/Admin.jsx';
 import Credits from './pages/Credits.jsx';
+
+// Admin panel er code shudhu /admin e gele load hoy.
+const Admin = lazy(() => import('./pages/admin/Admin.jsx'));
 
 const pages = {
   '/': [Home, 'Dhaka'],
@@ -22,7 +24,6 @@ const pages = {
   '/branches': [Branches, 'Branches'],
   '/about': [About, 'About us'],
   '/photo-credits': [Credits, 'Photo credits'],
-  '/admin': [Admin, 'Staff panel'],
 };
 
 function NotFound() {
@@ -38,9 +39,19 @@ export default function App() {
   const path = usePath();
   const [Page, title] = pages[path] ?? [NotFound, 'Page not found'];
 
+  const isAdmin = path === '/admin' || path.startsWith('/admin/');
+
   useEffect(() => {
-    document.title = `${title} | Star Kabab & Restaurant`;
-  }, [title]);
+    if (!isAdmin) document.title = `${title} | Star Kabab & Restaurant`;
+  }, [title, isAdmin]);
+
+  if (isAdmin) {
+    return (
+      <Suspense fallback={<p className="boot" role="status">Loading admin panel…</p>}>
+        <Admin />
+      </Suspense>
+    );
+  }
 
   return (
     <>

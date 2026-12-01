@@ -15,7 +15,7 @@ Live server e:
 
 ## Feature
 - Page: Home, Menu, Cart/Checkout, Track order, Reservation, Branches, About
-- Admin panel (/admin): order ar reservation er status, menu, price, photo, branch, phone, hours
+- Admin panel (/admin, alada layout, public site e kono link nei): dashboard, order ar reservation er status, menu, price, photo, branch, phone, hours
 - Online order (cash), dam server e hisab hoy
 
 ## Data kothay thake
@@ -30,14 +30,14 @@ Live server e:
 3. Environment Variables e `ADMIN_PASSWORD` dian, tarpor Deploy.
 
 ## Supabase connect
-1. Supabase e project banan (region: Southeast Asia, Singapore).
+1. Supabase e project banan (region: Tokyo; onno region hole nicher note dekhun).
 2. SQL Editor e `supabase/schema.sql` er puro lekha paste kore Run.
 3. Project URL (Connect button) ar secret key (Settings > API Keys, `sb_secret_...`) nin.
 4. Vercel > Environment Variables: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`.
 5. Redeploy.
 
 Secret key chat, GitHub ba frontend code e kokhono diben na. `VITE_` prefix diben na.
-Supabase er region onno hole `vercel.json` er `regions` bodlan (Singapore `sin1`, Mumbai `bom1`, Sydney `syd1`).
+Supabase er region onno hole `vercel.json` er `regions` bodlan (Tokyo `hnd1`, Singapore `sin1`, Mumbai `bom1`, Sydney `syd1`).
 Local computer e `.env` e ei duita variable dile local server o Supabase use korbe.
 
 ## Live korar age

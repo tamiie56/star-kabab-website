@@ -1,0 +1,78 @@
+/* Admin panel er style. Public website er style theke alada. */
+.adm { --side: #17110f; font-size: 1rem; }
+.adm h1 { font-size: 2rem; margin-bottom: 24px; }
+.adm h2, .adm .edit-group h2 { font-size: 1.35rem; margin-bottom: 12px; }
+.adm .btn { border-radius: 10px; }
+.adm .btn:hover { translate: none; box-shadow: none; }
+
+.adm-login { flex: 1; display: grid; place-items: center; min-height: 100vh; padding: 16px; background: var(--side); }
+.adm-login form { width: min(400px, 100%); padding: 32px; border-radius: 18px; background: var(--white); }
+.adm-login h1 { margin: 0; }
+.adm-login .adm-brand { color: var(--red); }
+
+.adm-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; background: #f4f2f1; }
+.adm-side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 24px; height: 100vh; padding: 24px 14px; overflow-y: auto; background: var(--side); color: var(--white); }
+.adm-brand { font: 800 1.5rem/1.2 var(--display); padding-inline: 12px; }
+.adm-login .adm-brand { padding: 0; }
+.adm-brand small { display: block; font: 400 .85rem var(--sans); opacity: .7; }
+.adm-nav { display: grid; gap: 4px; }
+.adm-nav a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.adm-nav a:hover { background: rgb(255 255 255 / .1); }
+.adm-nav a[aria-current] { background: var(--red); }
+.adm-nav b { min-width: 24px; border-radius: 12px; background: var(--yellow); color: var(--ink); font-size: .8rem; text-align: center; }
+.adm-account { display: grid; gap: 10px; justify-items: start; margin-top: auto; padding-inline: 12px; }
+.adm-account button { border: 0; background: none; color: var(--white); text-decoration: underline; }
+.adm-main { min-width: 0; padding: 32px clamp(16px, 3vw, 40px); }
+
+.adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 32px; }
+.adm-stats a { display: grid; height: 100%; padding: 18px 20px; border-radius: 14px; background: var(--white); text-decoration: none; }
+.adm-stats a:hover { box-shadow: 0 0 0 2px var(--red); }
+.adm-stats strong { font: 800 2.2rem/1.2 var(--display); }
+.adm-stats span { color: var(--muted); }
+.adm-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.adm-columns section { padding: 20px; border-radius: 14px; background: var(--white); }
+.adm-list li { display: flex; align-items: center; gap: 12px; padding-block: 12px; border-top: 1px solid var(--line); }
+.adm-list div { flex: 1; display: grid; min-width: 0; line-height: 1.4; }
+.adm-list small { color: var(--muted); }
+.adm-tag { padding: 2px 10px; border-radius: 8px; background: var(--line); font-size: .8rem; white-space: nowrap; }
+.adm-tag[data-status='new'] { background: #ffe9ac; }
+.adm-tag[data-status='confirmed'], .adm-tag[data-status='preparing'], .adm-tag[data-status='ready'] { background: #cdebdc; }
+.adm-filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.adm-filters input { flex: 1 1 240px; width: auto; max-width: 420px; }
+.adm-filters select { width: auto; }
+.tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: start; }
+.tickets > li { border: 2px solid var(--line); border-top: 6px solid var(--muted); border-radius: 18px; padding: 16px; overflow-wrap: anywhere; }
+.tickets > li[data-status='new'] { border-top-color: var(--yellow); }
+.tickets > li[data-status='confirmed'], .tickets > li[data-status='preparing'], .tickets > li[data-status='ready'] { border-top-color: var(--green); }
+.tickets header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.tickets select { width: auto; }
+.tickets ul { margin-block: 8px; }
+.edit-group { margin-bottom: 40px; }
+.edit-group > .btn { margin-top: 12px; }
+.edit-row { border-bottom: 1px solid var(--line); }
+.edit-row summary { display: flex; justify-content: space-between; gap: 12px; padding: 14px 4px; cursor: pointer; font-weight: 600; }
+.edit-row .form { padding: 8px 4px 24px; }
+.checks { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.photo-input { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.photo-input img { width: 120px; height: 80px; object-fit: cover; border-radius: 10px; }
+.photo-input label { display: grid; gap: 4px; font-weight: 600; min-width: 0; max-width: 100%; }
+.photo-input button, .danger { border: 0; background: none; color: #a30f0f; text-decoration: underline; padding: 4px 0; }
+.save-bar { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; padding-block: 14px; background: var(--white); border-top: 2px solid var(--line); }
+.adm .tickets > li, .adm .edit-row { background: var(--white); }
+.adm .edit-row { border-radius: 12px; margin-bottom: 8px; padding-inline: 14px; border: 0; }
+.adm .save-bar { background: #f4f2f1; }
+
+@media (max-width: 860px) {
+  .adm-shell { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .adm-side { z-index: 20; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; height: auto; padding: 12px; }
+  .adm-brand { padding: 0; font-size: 1.25rem; }
+  .adm-brand small { display: none; }
+  .adm-account { display: flex; gap: 16px; margin: 0; padding: 0; font-size: .9rem; }
+  .adm-nav { order: 3; display: flex; width: 100%; overflow-x: auto; }
+  .adm-main { padding-block: 20px; }
+  .adm-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .adm .save-bar { flex-direction: column; align-items: stretch; }
+}
