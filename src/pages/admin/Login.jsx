@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { api } from '../../lib/api.js';
 import Field from '../../components/Field.jsx';
-import { px } from '../../lib/photos.js';
 
 export default function Login({ notice, onLogin }) {
   const [password, setPassword] = useState('');
@@ -23,23 +22,20 @@ export default function Login({ notice, onLogin }) {
 
   return (
     <main className="adm adm-login">
-      <div className="wrap adm-login-grid">
-        <div className="adm-pitch">
-          <p className="adm-wordmark">Star Kabab <span>& Restaurant</span></p>
-          <p className="adm-headline">Orders, tables and the menu, in one place.</p>
-          <img className="adm-plate" src={px(7394819, 700)} alt="" />
+      <form className="form" onSubmit={signIn}>
+        <div className="adm-brand">
+          <i aria-hidden="true">★</i>
+          <p>Star Kabab<small>Admin panel</small></p>
         </div>
-        <form className="form" onSubmit={signIn}>
-          <div>
-            <h1>Admin sign in</h1>
-            <p className="adm-muted">Enter the staff password to continue.</p>
-          </div>
-          <Field label="Admin password" type="password" required autoFocus autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          {(error || notice) && <p className="adm-alert" role="alert">{error || notice}</p>}
-          <button className="adm-btn adm-btn-main" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-          <a href="/">Back to website</a>
-        </form>
-      </div>
+        <div>
+          <h1>Admin sign in</h1>
+          <p className="adm-muted">Enter the staff password to continue.</p>
+        </div>
+        <Field label="Admin password" type="password" required autoFocus autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        {(error || notice) && <p className="adm-alert" role="alert">{error || notice}</p>}
+        <button className="adm-btn adm-btn-main" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        <a href="/">Back to website</a>
+      </form>
     </main>
   );
 }
