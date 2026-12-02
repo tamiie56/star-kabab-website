@@ -5,6 +5,7 @@ import { heroDishIds, sized } from '../lib/photos.js';
 import { reducedMotion } from '../lib/motion.js';
 import AddButton from './AddButton.jsx';
 import OpenStatus from './OpenStatus.jsx';
+import BackgroundVideo, { videoAllowed } from './BackgroundVideo.jsx';
 import Photo from './Photo.jsx';
 import Price from './Price.jsx';
 
@@ -40,7 +41,8 @@ export default function Hero() {
   }
 
   return (
-    <section className="hero" onPointerMove={tilt}>
+    <section className={videoAllowed() ? 'hero has-video' : 'hero'} onPointerMove={tilt}>
+      {videoAllowed() && <BackgroundVideo name="brazier" />}
       <p className="hero-word" lang="bn" aria-hidden="true">স্টার কাবাব</p>
       <div className="wrap hero-grid">
         <div className="hero-copy">

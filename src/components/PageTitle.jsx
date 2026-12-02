@@ -1,26 +1,12 @@
-import { useEffect, useRef } from 'react';
 import Photo from './Photo.jsx';
-import { getVideo } from '../lib/videos.js';
-
-// Motion kom korte bola thakle ba data saver on thakle video load hoy na.
-const skipVideo = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData === true;
+import BackgroundVideo, { videoAllowed } from './BackgroundVideo.jsx';
 
 export default function PageTitle({ title, text, photo, video }) {
-  const holder = useRef(null);
-  const withVideo = Boolean(video) && !skipVideo();
-
-  useEffect(() => {
-    if (!withVideo) return undefined;
-    const el = getVideo(video);
-    holder.current.prepend(el);
-    if (el.readyState >= 2) el.dataset.playing = '';
-    el.play().catch(() => {});
-    return () => { el.pause(); el.remove(); };
-  }, [video, withVideo]);
+  const withVideo = Boolean(video) && videoAllowed();
 
   return (
-    <div ref={holder} className={`page-title${photo ? ' has-photo' : ''}${withVideo ? ' has-video' : ''}`}>
+    <div className={`page-title${photo ? ' has-photo' : ''}${withVideo ? ' has-video' : ''}`}>
+      {withVideo && <BackgroundVideo name={video} />}
       <div className="wrap">
         <div>
           <h1>{title}</h1>

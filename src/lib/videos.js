@@ -7,6 +7,7 @@ const files = {
   flames: [2777, 'Flames burning inside a grill'],
   frying: [46663, 'Close up of a frying piece of meat'],
   roast: [2993, 'Meat roasting on a grill'],
+  brazier: [6969, 'Carbon chunks and flames burning in the brazier'],
 };
 
 export const videoCredits = Object.values(files);
