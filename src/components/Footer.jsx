@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className={fire ? 'footer has-fire' : 'footer'}>
       {fire && (
         <div className="footer-fire" aria-hidden="true">
-          <BackgroundVideo name="biryani" slot="footer" />
+          <BackgroundVideo name="frying" slot="footer" />
         </div>
       )}
       <div className="wrap footer-grid">
@@ -61,9 +61,6 @@ export default function Footer() {
         </filter>
       </svg>
       <div className="footer-wordbox" aria-hidden="true">
-        <span className="wisps">
-          {Array.from({ length: 8 }, (_, i) => <i key={i} style={{ '--i': i }} />)}
-        </span>
         <p className="footer-word" lang="bn">স্টার কাবাব</p>
       </div>
       <Embers />
