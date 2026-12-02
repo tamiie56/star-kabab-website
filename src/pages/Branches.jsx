@@ -11,7 +11,7 @@ export default function Branches() {
 
   return (
     <>
-      <PageTitle photo={banners.branches} title="Branches" text="Choose a branch to see it on the map." />
+      <PageTitle video="street" photo={banners.branches} title="Branches" text="Choose a branch to see it on the map." />
       <div className="wrap section branch-layout">
         <ul className="branch-list">
           {branches.map((b) => (

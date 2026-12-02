@@ -39,7 +39,7 @@ export default function Menu() {
 
   return (
     <>
-      <PageTitle photo={banners.menu} title="Menu" text="Add dishes to your cart and order for delivery or takeaway." />
+      <PageTitle video="skewers" photo={banners.menu} title="Menu" text="Add dishes to your cart and order for delivery or takeaway." />
       <div className="wrap menu-layout">
         <aside className="menu-tools">
           <input

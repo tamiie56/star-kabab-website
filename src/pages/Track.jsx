@@ -32,7 +32,7 @@ export default function Track() {
 
   return (
     <>
-      <PageTitle photo={banners.order} title="Track order" text="Enter your order code and the mobile number you used." />
+      <PageTitle video="frying" photo={banners.order} title="Track order" text="Enter your order code and the mobile number you used." />
       <div className="wrap section narrow">
         <form
           className="form"

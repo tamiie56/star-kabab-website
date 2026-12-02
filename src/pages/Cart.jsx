@@ -43,7 +43,7 @@ export default function Cart() {
   if (placed) {
     return (
       <>
-        <PageTitle photo={banners.order} title="Order placed" />
+        <PageTitle video="roast" photo={banners.order} title="Order placed" />
         <div className="wrap section narrow">
           <p>Keep this code to check your order.</p>
           <p className="code">{placed.id}</p>
@@ -61,7 +61,7 @@ export default function Cart() {
   if (!lines.length) {
     return (
       <>
-        <PageTitle photo={banners.order} title="Your cart" />
+        <PageTitle video="roast" photo={banners.order} title="Your cart" />
         <div className="wrap section narrow">
           <p>Your cart is empty. Choose a dish from the menu to start an order.</p>
           <div className="actions"><Link to="/menu" className="btn btn-primary">Open menu</Link></div>
@@ -72,7 +72,7 @@ export default function Cart() {
 
   return (
     <>
-      <PageTitle photo={banners.order} title="Checkout" />
+      <PageTitle video="roast" photo={banners.order} title="Checkout" />
       <div className="wrap section checkout">
         <form onSubmit={submit} className="form">
           <fieldset className="choice">

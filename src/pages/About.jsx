@@ -15,7 +15,7 @@ export default function About() {
 
   return (
     <>
-      <PageTitle photo={banners.about} title="About us" />
+      <PageTitle video="flames" photo={banners.about} title="About us" />
       <div className="wrap section split">
         <div>
           <h2>Since {restaurant.established}</h2>

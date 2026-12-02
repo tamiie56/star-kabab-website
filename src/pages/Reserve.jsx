@@ -33,7 +33,7 @@ export default function Reserve() {
 
   return (
     <>
-      <PageTitle photo={banners.reserve} title="Reserve a table" text="Send a request for your family or group." />
+      <PageTitle video="grill" photo={banners.reserve} title="Reserve a table" text="Send a request for your family or group." />
       <div className="wrap section narrow">
         {done ? (
           <div role="status">
