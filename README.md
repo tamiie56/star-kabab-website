@@ -70,3 +70,5 @@ Tarpor `npm install` ebong `npm run dev`.
 - Food photo gulo Pexels er free stock photo, internet theke load hoy. Egulo Star Kabab er nijer chobi noy.
 - Slider ar banner er photo: `src/lib/photos.js`. Dish er photo: admin panel.
 - Publish korar age protita photo browser e dekhe nin, dish er sathe mile kina.
+
+
