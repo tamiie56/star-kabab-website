@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className={fire ? 'footer has-fire' : 'footer'}>
       {fire && (
         <div className="footer-fire" aria-hidden="true">
-          <BackgroundVideo name="skewers" slot="footer" />
+          <BackgroundVideo name="frying" slot="footer" />
         </div>
       )}
       <div className="wrap footer-grid">
@@ -37,20 +37,31 @@ export default function Footer() {
         </nav>
       </div>
       <svg className="footer-svg" aria-hidden="true" focusable="false">
-        <symbol id="flame-shape" viewBox="0 0 100 160">
-          <path d="M50 4C58 34 92 56 88 100 86 138 62 156 50 156 34 156 10 138 12 100 14 74 30 62 36 44 40 56 46 60 48 66 52 48 44 28 50 4Z" fill="#e8301a" />
-          <path d="M52 40C58 62 80 78 76 106 74 132 60 146 50 146 38 146 24 132 26 108 28 90 40 82 44 68 48 78 52 80 54 84 56 70 48 56 52 40Z" fill="#ff8a1a" />
-          <path d="M50 84C56 98 66 108 64 124 62 138 56 142 50 142 42 142 36 136 36 124 36 110 46 102 50 84Z" fill="#ffe14d" />
-        </symbol>
+        <filter id="flame" x="-4%" y="-30%" width="108%" height="160%" colorInterpolationFilters="sRGB">
+          {/* 1) lekhar dhar kapa kapa */}
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="4" result="warp">
+            <animate attributeName="baseFrequency" dur="7s" values="0.012 0.04;0.017 0.055;0.012 0.04" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="16" xChannelSelector="R" yChannelSelector="G" result="shape" />
+          {/* 2) bhitore chalu agun er texture (holud-komola) */}
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.07" numOctaves="4" seed="9" result="tex">
+            <animate attributeName="baseFrequency" dur="5s" values="0.018 0.07;0.024 0.09;0.018 0.07" repeatCount="indefinite" />
+          </feTurbulence>
+          <feColorMatrix in="tex" type="matrix" values="0 0 0 0 1  1.6 0 0 0 0.12  0 0 0 0 0  0 0 0 0 1" result="fire" />
+          <feComposite in="fire" in2="shape" operator="in" result="fill" />
+          {/* 3) dhar e ujjol holud rekha */}
+          <feMorphology in="shape" operator="erode" radius="3" result="inner" />
+          <feComposite in="shape" in2="inner" operator="out" result="rimAlpha" />
+          <feFlood floodColor="#fff07a" />
+          <feComposite in2="rimAlpha" operator="in" result="rim" />
+          <feMerge>
+            <feMergeNode in="fill" />
+            <feMergeNode in="rim" />
+          </feMerge>
+        </filter>
       </svg>
       <div className="footer-wordbox" aria-hidden="true">
-        <div className="deal" lang="bn">
-          <span className="deal-line" data-text="স্টার">স্টার</span>
-          <span className="deal-line" data-text="কাবাব">কাবাব</span>
-          {['l1', 'l2', 'r1', 'r2'].map((side) => (
-            <svg key={side} className={`deal-flame ${side}`} viewBox="0 0 100 160"><use href="#flame-shape" /></svg>
-          ))}
-        </div>
+        <p className="footer-word" lang="bn">স্টার কাবাব</p>
       </div>
       <Embers />
       <div className="wrap footer-base">
