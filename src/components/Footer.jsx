@@ -30,9 +30,13 @@ export default function Footer() {
       </div>
       <p className="footer-word" lang="bn" aria-hidden="true">স্টার কাবাব</p>
       <div className="wrap footer-base">
-        <p>© {new Date().getFullYear()} {restaurant.name}</p>
-        {restaurant.isDemo && <p>Demo website, not the official site. Information comes from public listings.</p>}
-        <p>Food photos are illustrative. <Link to="/photo-credits">Photo credits</Link></p>
+        <p className="footer-legal">
+          <Link to="/privacy">Privacy Policy</Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/terms">Terms &amp; Condition</Link>
+        </p>
+        <p>© {new Date().getFullYear()} Reserved by {restaurant.name}.</p>
+        <p>System Design &amp; Developed By : <b>Reganto IT Solution</b></p>
       </div>
     </footer>
   );
