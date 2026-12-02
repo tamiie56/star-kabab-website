@@ -4,6 +4,7 @@ import App from './App.jsx';
 import { Router } from './lib/router.jsx';
 import { SiteProvider } from './lib/site.jsx';
 import { CartProvider } from './lib/cart.jsx';
+import ScrollHint from './components/ScrollHint.jsx';
 import './styles/index.css';
 
 createRoot(document.getElementById('root')).render(
@@ -12,6 +13,7 @@ createRoot(document.getElementById('root')).render(
       <SiteProvider>
         <CartProvider>
           <App />
+          <ScrollHint />
         </CartProvider>
       </SiteProvider>
     </Router>
