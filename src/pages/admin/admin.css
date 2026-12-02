@@ -44,7 +44,7 @@
 .adm-nav b { min-width: 22px; margin-left: auto; padding-inline: 6px; border-radius: 11px; background: var(--yellow); color: var(--ink); font-size: .78rem; line-height: 22px; text-align: center; }
 .adm-account { display: grid; gap: 2px; margin-top: auto; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .14); }
 
-.adm-main { width: 100%; max-width: 1320px; min-width: 0; padding: 26px clamp(16px, 3vw, 36px) 40px; }
+.adm-main { width: 100%; min-width: 0; padding: 26px clamp(16px, 3vw, 36px) 40px; }
 .adm-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
 .adm .adm-top h1 { font-size: 2rem; }
 .adm-top p { color: var(--muted); }
@@ -304,3 +304,11 @@
   .adm-welcome { padding: 22px 20px; flex-wrap: wrap; }
   .adm-welcome img { right: -30px; width: 170px; }
 }
+
+/* Status dropdown: custom arrow, text se dur */
+.adm select.adm-status { appearance: none; padding: 4px 30px 4px 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574d48' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 12px; }
+
+/* Content puro width nibe, daan pashe faka thakbe na */
+.adm-main { max-width: none; }
+.adm-settings { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+.adm-settings + .save-bar { max-width: none; }
