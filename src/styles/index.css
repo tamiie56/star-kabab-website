@@ -334,15 +334,32 @@ input[type='file'] { max-width: 100%; min-width: 0; }
 .hero > .bg-video { z-index: -2; }
 @media (prefers-reduced-motion: reduce) { .title-video { display: none; } }
 
-/* Footer: 1) boro lekhar bhitor diye agun, 2) uralo fulki, 3) uporer dik e dimmed video jeta niche kalo te mishe jay */
+/* Footer: pura footer e dimmed agun video (hero er moto), tar upor "স্টার কাবাব" lekha nijei jolche, ar uralo fulki */
 .footer-grid, .footer-base { position: relative; z-index: 3; }
-.footer-fire { position: absolute; z-index: 0; inset: 0 0 auto; height: 70%; pointer-events: none; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
-.footer-fire::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(28 17 14 / .8), rgb(28 17 14 / .9)); }
-.footer-wordbox { position: relative; z-index: 2; isolation: isolate; margin-top: 32px; }
-.footer-wordbox .footer-word { margin: 0; }
-.has-fire .footer-wordbox { background: var(--red); overflow: hidden; }
-.has-fire .footer-wordbox .bg-video { z-index: 0; }
-.has-fire .footer-wordbox .footer-word { position: relative; z-index: 2; background: #000; color: #fff; mix-blend-mode: multiply; }
-.has-fire .footer-wordbox::after { content: ''; position: absolute; z-index: 3; inset: 0; background: var(--ink); mix-blend-mode: lighten; pointer-events: none; }
+.footer-fire { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.footer-fire::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(28 17 14 / .78), rgb(28 17 14 / .7) 45%, rgb(28 17 14 / .86)); }
+.footer-svg { position: absolute; width: 0; height: 0; }
+
+/* Jolonto lekha: niche holud, majhe komola, upore lal gradient + glow + kapa kapa agun er dhar */
+.footer-wordbox { position: relative; margin-top: 8px; padding-top: 2vw; }
+.footer-wordbox .footer-word {
+  position: relative; z-index: 2; margin: 0; line-height: 1.35;
+  background: linear-gradient(to top, #fff1a8 0%, #ffc01e 20%, #ff7a1a 48%, #e53a15 76%, #a81f0b 100%) 0 0 / 100% 140%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 0 .7vw rgb(255 140 30 / .8)) drop-shadow(0 -1.2vw 3vw rgb(214 45 20 / .7));
+}
+.footer-wordbox::before { content: ''; position: absolute; z-index: 1; inset: 0 5% -2%; background: radial-gradient(ellipse at 50% 70%, rgb(255 120 20 / .5), rgb(214 45 20 / .22) 45%, transparent 70%); pointer-events: none; }
+/* Lekhar upor/chardike asol agun, screen blend e shudhu ujjol ongsho dekha jay */
+.footer-wordbox .bg-video { mix-blend-mode: screen; opacity: .65; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 80%, transparent); }
 .embers { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-wordbox .footer-word { animation: burn 2.6s ease-in-out infinite alternate; }
+  .footer-wordbox::before { animation: glow 1.9s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+  .footer-wordbox .footer-word { filter: url(#flame) drop-shadow(0 0 .7vw rgb(255 140 30 / .8)) drop-shadow(0 -1.2vw 3vw rgb(214 45 20 / .7)); }
+}
+@keyframes burn { from { background-position: 0 0; } to { background-position: 0 22%; } }
+@keyframes glow { from { opacity: .55; transform: scaleY(.9); } to { opacity: 1; transform: scaleY(1.08); } }
 @media (prefers-reduced-motion: reduce) { .embers { display: none; } }

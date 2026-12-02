@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className={fire ? 'footer has-fire' : 'footer'}>
       {fire && (
         <div className="footer-fire" aria-hidden="true">
-          <BackgroundVideo name="roast" slot="footer" />
+          <BackgroundVideo name="brazier" slot="footer" />
         </div>
       )}
       <div className="wrap footer-grid">
@@ -36,6 +36,14 @@ export default function Footer() {
           <a href={restaurant.facebookUrl} target="_blank" rel="noreferrer">Facebook</a>
         </nav>
       </div>
+      <svg className="footer-svg" aria-hidden="true" focusable="false">
+        <filter id="flame" x="-3%" y="-25%" width="106%" height="150%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="4" result="noise">
+            <animate attributeName="baseFrequency" dur="7s" values="0.012 0.04;0.017 0.055;0.012 0.04" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <div className="footer-wordbox" aria-hidden="true">
         {fire && <BackgroundVideo name="flames" slot="footer-word" />}
         <p className="footer-word" lang="bn">স্টার কাবাব</p>
