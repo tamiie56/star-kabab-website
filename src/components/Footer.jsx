@@ -37,15 +37,30 @@ export default function Footer() {
         </nav>
       </div>
       <svg className="footer-svg" aria-hidden="true" focusable="false">
-        <filter id="flame" x="-3%" y="-25%" width="106%" height="150%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="4" result="noise">
+        <filter id="flame" x="-4%" y="-30%" width="108%" height="160%" colorInterpolationFilters="sRGB">
+          {/* 1) lekhar dhar kapa kapa */}
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="4" result="warp">
             <animate attributeName="baseFrequency" dur="7s" values="0.012 0.04;0.017 0.055;0.012 0.04" repeatCount="indefinite" />
           </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="16" xChannelSelector="R" yChannelSelector="G" result="shape" />
+          {/* 2) bhitore chalu agun er texture (holud-komola) */}
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.07" numOctaves="4" seed="9" result="tex">
+            <animate attributeName="baseFrequency" dur="5s" values="0.018 0.07;0.024 0.09;0.018 0.07" repeatCount="indefinite" />
+          </feTurbulence>
+          <feColorMatrix in="tex" type="matrix" values="0 0 0 0 1  1.6 0 0 0 0.12  0 0 0 0 0  0 0 0 0 1" result="fire" />
+          <feComposite in="fire" in2="shape" operator="in" result="fill" />
+          {/* 3) dhar e ujjol holud rekha */}
+          <feMorphology in="shape" operator="erode" radius="3" result="inner" />
+          <feComposite in="shape" in2="inner" operator="out" result="rimAlpha" />
+          <feFlood floodColor="#fff07a" />
+          <feComposite in2="rimAlpha" operator="in" result="rim" />
+          <feMerge>
+            <feMergeNode in="fill" />
+            <feMergeNode in="rim" />
+          </feMerge>
         </filter>
       </svg>
       <div className="footer-wordbox" aria-hidden="true">
-        {fire && <BackgroundVideo name="flames" slot="footer-word" />}
         <span className="wisps">
           {Array.from({ length: 8 }, (_, i) => <i key={i} style={{ '--i': i }} />)}
         </span>
