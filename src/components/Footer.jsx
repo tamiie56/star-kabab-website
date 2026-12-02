@@ -7,6 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
+          <img className="footer-logo" src="/logo-mark-white.png" alt="" width="72" height="72" loading="lazy" />
           <p className="footer-brand">{restaurant.name}</p>
           <p lang="bn">{restaurant.nameBn}</p>
         </div>

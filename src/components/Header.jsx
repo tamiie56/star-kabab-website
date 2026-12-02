@@ -23,8 +23,8 @@ export default function Header() {
     <header className="header">
       <div className="wrap header-row">
         <Link to="/" className="brand">
-          <strong>Star Kabab</strong>
-          <span>& Restaurant</span>
+          <img src="/logo-mark.png" alt="" width="44" height="44" />
+          <span><strong>Star Kabab</strong><small>& Restaurant</small></span>
         </Link>
         <nav id="site-nav" className={open ? 'nav is-open' : 'nav'} aria-label="Main">
           {links.map(([to, label]) => (

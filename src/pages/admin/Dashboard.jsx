@@ -39,11 +39,32 @@ export default function Dashboard({ orders, reservations }) {
     ['reservations', 'Upcoming reservations', upcoming.length, `${upcoming.filter((r) => r.date === today).length} for today`, '/admin/reservations'],
   ];
 
+  const hour = Number(new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', hour: 'numeric', hour12: false })) % 24;
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const dateLabel = new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Dhaka', weekday: 'long', day: 'numeric', month: 'long' });
+  const todayTables = upcoming.filter((r) => r.date === today).length;
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
   return (
     <>
+      <section className="adm-welcome">
+        <div>
+          <p>{dateLabel}</p>
+          <h2>{greeting}, Star Kabab team</h2>
+          <p>
+            {waiting > 0 ? `${plural(waiting, 'new order')} waiting for confirmation.` : 'No orders are waiting. You are all caught up.'}
+            {' '}{todayTables > 0 ? `${plural(todayTables, 'table booking')} today.` : 'No table bookings today.'}
+          </p>
+        </div>
+        <Link className="adm-btn adm-btn-yellow" to={waiting > 0 || todayTables === 0 ? '/admin/orders' : '/admin/reservations'}>
+          {waiting > 0 || todayTables === 0 ? 'Open orders' : 'Open reservations'}
+        </Link>
+        <img src="/logo-mark-white.png" alt="" aria-hidden="true" />
+      </section>
+
       <ul className="adm-stats">
         {stats.map(([icon, label, value, hint, to, alert]) => (
-          <li key={label} data-alert={alert ? '' : undefined}>
+          <li key={label} data-alert={alert ? '' : undefined} data-tone={icon}>
             <Link to={to}>
               <span>{label}</span>
               <i><Icon name={icon} /></i>

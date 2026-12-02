@@ -24,7 +24,7 @@ export default function Login({ notice, onLogin }) {
     <main className="adm adm-login">
       <form className="form" onSubmit={signIn}>
         <div className="adm-brand">
-          <i aria-hidden="true">★</i>
+          <img src="/logo-mark.png" alt="" width="44" height="44" />
           <p>Star Kabab<small>Admin panel</small></p>
         </div>
         <div>

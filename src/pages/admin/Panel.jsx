@@ -38,7 +38,7 @@ export default function Panel({ token, onSignOut, onExpired }) {
     <div className="adm adm-shell">
       <aside className="adm-side">
         <div className="adm-brand">
-          <i aria-hidden="true">★</i>
+          <img src="/logo-mark.png" alt="" width="44" height="44" />
           <p>Star Kabab<small>Admin panel</small></p>
         </div>
         <nav className="adm-nav" aria-label="Admin">
