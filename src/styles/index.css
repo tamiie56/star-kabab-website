@@ -334,14 +334,15 @@ input[type='file'] { max-width: 100%; min-width: 0; }
 .hero > .bg-video { z-index: -2; }
 @media (prefers-reduced-motion: reduce) { .title-video { display: none; } }
 
-/* Footer: pura footer e dimmed ranna (kabab grill) er video, tar upor "স্টার কাবাব" agun er lekha, ar uralo fulki */
+/* Footer: pura footer e dimmed ranna (biryani) er video, tar upor "স্টার কাবাব" agun er lekha, ar uralo fulki */
 .footer-grid, .footer-base { position: relative; z-index: 3; }
 .footer-fire { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
-.footer-fire::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(28 17 14 / .8), rgb(28 17 14 / .72) 40%, rgb(20 10 8 / .9)); }
+.footer-fire::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(28 17 14 / .72), rgb(28 17 14 / .62) 50%, rgb(20 10 8 / .85)); }
 .footer-svg { position: absolute; width: 0; height: 0; }
 
 /* Jolonto lekha: bhitore gaorho lal-kalo, dhar e ujjol agun er rekha, chardike glow, upore shikha uthche */
-.footer-wordbox { position: relative; margin-top: 0; padding-top: 6vw; }
+/* Lekhar pichone alada gaorho kalo patta, tai upor er background video lekhar effect e kono provab felte pare na (FIRE image er moto kalo background) */
+.footer-wordbox { position: relative; margin-top: 0; padding-top: 6vw; background: linear-gradient(transparent, #120a08 14%, #120a08 86%, transparent); }
 .footer-wordbox .footer-word {
   position: relative; z-index: 2; margin: 0; line-height: 1.35;
   background: linear-gradient(to top, rgb(255 120 20 / .75), rgb(120 18 4 / .85) 45%, rgb(34 6 2 / .92)) 0 0 / 100% 100%;

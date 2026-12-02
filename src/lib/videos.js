@@ -8,12 +8,16 @@ const files = {
   frying: [46663, 'Close up of a frying piece of meat'],
   roast: [2993, 'Meat roasting on a grill'],
   brazier: [6969, 'Carbon chunks and flames burning in the brazier'],
+  // Footer er ranna video. Mixkit e asol biryani clip pailam na, tai pot e ranna er clip ekhane stand-in.
+  // Nijer biryani video thakle public/videos/biryani.mp4 e rekhe 29953 er jaygay '/videos/biryani.mp4' likhe din.
+  biryani: [29953, 'Woman preparing a soup in her kitchen'],
 };
 
 export const videoCredits = Object.values(files);
 
 export const videoSources = (name) => {
   const [id] = files[name];
+  if (typeof id === 'string') return [id];
   return ['720', '360'].map((size) => `https://assets.mixkit.co/videos/${id}/${id}-${size}.mp4`);
 };
 

@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className={fire ? 'footer has-fire' : 'footer'}>
       {fire && (
         <div className="footer-fire" aria-hidden="true">
-          <BackgroundVideo name="skewers" slot="footer" />
+          <BackgroundVideo name="biryani" slot="footer" />
         </div>
       )}
       <div className="wrap footer-grid">
