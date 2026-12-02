@@ -15,3 +15,46 @@ export const videoSources = (name) => {
   const [id] = files[name];
   return ['720', '360'].map((size) => `https://assets.mixkit.co/videos/${id}/${id}-${size}.mp4`);
 };
+
+// Prottek video ekbar-i toiri hoy ar page theke page e same element use hoy,
+// tai notun page e gele abar download hoy na ar video sathe sathe chole.
+const cache = new Map();
+
+export function getVideo(name) {
+  if (!cache.has(name)) {
+    const video = document.createElement('video');
+    video.className = 'title-video';
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.tabIndex = -1;
+    video.setAttribute('aria-hidden', 'true');
+    for (const src of videoSources(name)) {
+      const source = document.createElement('source');
+      source.src = src;
+      source.type = 'video/mp4';
+      video.append(source);
+    }
+    video.addEventListener('playing', () => { video.dataset.playing = ''; });
+    cache.set(name, video);
+  }
+  return cache.get(name);
+}
+
+// Baki video gulo bhitore bhitore ekta ekta kore load kore rakhe (slow bar data saver e kore na).
+export function prewarm() {
+  const net = navigator.connection;
+  if (net?.saveData || (net?.effectiveType && net.effectiveType !== '4g')) return;
+  const queue = Object.keys(files);
+  const next = () => {
+    const name = queue.shift();
+    if (!name) return;
+    const video = getVideo(name);
+    const done = () => { clearTimeout(timer); video.removeEventListener('canplaythrough', done); next(); };
+    const timer = setTimeout(done, 10000);
+    if (video.readyState >= 4) done();
+    else { video.addEventListener('canplaythrough', done); video.load(); }
+  };
+  next();
+}

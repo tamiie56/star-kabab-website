@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
+import { prewarm } from './lib/videos.js';
 import { usePath, Link } from './lib/router.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -43,6 +44,13 @@ export default function App() {
   const [Page, title] = pages[path] ?? [NotFound, 'Page not found'];
 
   const isAdmin = path === '/admin' || path.startsWith('/admin/');
+
+  // Website khola hole baki header video gulo piche load kore rakhe.
+  useEffect(() => {
+    if (isAdmin) return undefined;
+    const timer = setTimeout(prewarm, 2500);
+    return () => clearTimeout(timer);
+  }, [isAdmin]);
 
   useEffect(() => {
     if (!isAdmin) document.title = `${title} | Star Kabab & Restaurant`;

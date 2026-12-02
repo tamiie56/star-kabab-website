@@ -1,34 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Photo from './Photo.jsx';
-import { videoSources } from '../lib/videos.js';
+import { getVideo } from '../lib/videos.js';
 
 // Motion kom korte bola thakle ba data saver on thakle video load hoy na.
 const skipVideo = () =>
-  typeof window !== 'undefined' &&
-  (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData === true);
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData === true;
 
 export default function PageTitle({ title, text, photo, video }) {
-  const [playing, setPlaying] = useState(false);
-  const withVideo = video && !skipVideo();
+  const holder = useRef(null);
+  const withVideo = Boolean(video) && !skipVideo();
+
+  useEffect(() => {
+    if (!withVideo) return undefined;
+    const el = getVideo(video);
+    holder.current.prepend(el);
+    if (el.readyState >= 2) el.dataset.playing = '';
+    el.play().catch(() => {});
+    return () => { el.pause(); el.remove(); };
+  }, [video, withVideo]);
 
   return (
-    <div className={`page-title${photo ? ' has-photo' : ''}${withVideo ? ' has-video' : ''}`}>
-      {withVideo && (
-        <video
-          className="title-video"
-          data-playing={playing ? '' : undefined}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          tabIndex={-1}
-          onPlaying={() => setPlaying(true)}
-        >
-          {videoSources(video).map((src) => <source key={src} src={src} type="video/mp4" />)}
-        </video>
-      )}
+    <div ref={holder} className={`page-title${photo ? ' has-photo' : ''}${withVideo ? ' has-video' : ''}`}>
       <div className="wrap">
         <div>
           <h1>{title}</h1>
