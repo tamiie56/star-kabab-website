@@ -1,10 +1,18 @@
 import { Link } from '../lib/router.jsx';
 import { useSite } from '../lib/site.jsx';
+import BackgroundVideo, { videoAllowed } from './BackgroundVideo.jsx';
+import Embers from './Embers.jsx';
 
 export default function Footer() {
   const { restaurant } = useSite();
+  const fire = videoAllowed();
   return (
-    <footer className="footer">
+    <footer className={fire ? 'footer has-fire' : 'footer'}>
+      {fire && (
+        <div className="footer-fire" aria-hidden="true">
+          <BackgroundVideo name="roast" slot="footer" />
+        </div>
+      )}
       <div className="wrap footer-grid">
         <div>
           <img className="footer-logo" src="/logo-mark-white.png" alt="" width="72" height="72" loading="lazy" />
@@ -28,7 +36,11 @@ export default function Footer() {
           <a href={restaurant.facebookUrl} target="_blank" rel="noreferrer">Facebook</a>
         </nav>
       </div>
-      <p className="footer-word" lang="bn" aria-hidden="true">স্টার কাবাব</p>
+      <div className="footer-wordbox" aria-hidden="true">
+        {fire && <BackgroundVideo name="flames" slot="footer-word" />}
+        <p className="footer-word" lang="bn">স্টার কাবাব</p>
+      </div>
+      <Embers />
       <div className="wrap footer-base">
         <p className="footer-legal">
           <Link to="/privacy">Privacy Policy</Link>

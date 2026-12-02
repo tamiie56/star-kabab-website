@@ -254,12 +254,12 @@ input[type='file'] { max-width: 100%; min-width: 0; }
 .credits li { padding-block: 10px; border-bottom: 1px solid var(--line); }
 
 /* Footer */
-.footer { background: var(--ink); color: #dccfca; padding-block: 64px 24px; font-size: .95rem; overflow: hidden; }
+.footer { position: relative; isolation: isolate; background: var(--ink); color: #dccfca; padding-block: 64px 24px; font-size: .95rem; overflow: hidden; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1.3fr 1fr 1fr; gap: 32px; }
 .footer h2 { font-size: 1.25rem; color: var(--yellow); margin-bottom: 8px; }
 .footer-brand { font: 800 2rem/1.15 var(--display); color: var(--white); }
 .footer nav { display: grid; align-content: start; gap: 4px; }
-.footer-word { margin-top: 32px; text-align: center; white-space: nowrap; font: 800 17vw/1.25 var(--display); color: var(--red); }
+.footer-word { margin: 32px 0 0; text-align: center; white-space: nowrap; font: 800 17vw/1.25 var(--display); color: var(--red); }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .16); font-size: .85rem; }
 .footer-base p { margin: 0; }
 
@@ -333,3 +333,16 @@ input[type='file'] { max-width: 100%; min-width: 0; }
 .hero.has-video::after { z-index: -1; background: linear-gradient(100deg, rgb(150 26 8 / .9), rgb(214 45 20 / .72) 55%, rgb(214 45 20 / .6)); }
 .hero > .bg-video { z-index: -2; }
 @media (prefers-reduced-motion: reduce) { .title-video { display: none; } }
+
+/* Footer: 1) boro lekhar bhitor diye agun, 2) uralo fulki, 3) uporer dik e dimmed video jeta niche kalo te mishe jay */
+.footer-grid, .footer-base { position: relative; z-index: 3; }
+.footer-fire { position: absolute; z-index: 0; inset: 0 0 auto; height: 70%; pointer-events: none; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.footer-fire::after { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(28 17 14 / .8), rgb(28 17 14 / .9)); }
+.footer-wordbox { position: relative; z-index: 2; isolation: isolate; margin-top: 32px; }
+.footer-wordbox .footer-word { margin: 0; }
+.has-fire .footer-wordbox { background: var(--red); overflow: hidden; }
+.has-fire .footer-wordbox .bg-video { z-index: 0; }
+.has-fire .footer-wordbox .footer-word { position: relative; z-index: 2; background: #000; color: #fff; mix-blend-mode: multiply; }
+.has-fire .footer-wordbox::after { content: ''; position: absolute; z-index: 3; inset: 0; background: var(--ink); mix-blend-mode: lighten; pointer-events: none; }
+.embers { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .embers { display: none; } }

@@ -21,14 +21,17 @@ export const videoSources = (name) => {
 // tai notun page e gele abar download hoy na ar video sathe sathe chole.
 const cache = new Map();
 
-export function getVideo(name) {
-  if (!cache.has(name)) {
+// slot dile (jemon footer) ekoi video file er alada element hoy, tai header er video nor-e na.
+// Browser HTTP cache e same file thake, tai notun kore download hoy na.
+export function getVideo(name, slot = '') {
+  const key = slot ? `${name}:${slot}` : name;
+  if (!cache.has(key)) {
     const video = document.createElement('video');
     video.className = 'title-video';
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = 'auto';
+    video.preload = slot ? 'none' : 'auto';
     video.tabIndex = -1;
     video.setAttribute('aria-hidden', 'true');
     for (const src of videoSources(name)) {
@@ -38,9 +41,9 @@ export function getVideo(name) {
       video.append(source);
     }
     video.addEventListener('playing', () => { video.dataset.playing = ''; });
-    cache.set(name, video);
+    cache.set(key, video);
   }
-  return cache.get(name);
+  return cache.get(key);
 }
 
 // Baki video gulo bhitore bhitore ekta ekta kore load kore rakhe (slow bar data saver e kore na).
